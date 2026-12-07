@@ -1,154 +1,120 @@
-<!doctype html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Impacto de Eventos</title>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#061312);--ink:light-dark(#0b2422,#e6f2f0);--navy:light-dark(#0E3B3B,#8FDCCF);--muted:light-dark(#44605b,#a3bdb8);--line:light-dark(#d3e4e1,#1a3533);--soft:light-dark(#f1f7f6,#0b1d1d);--pos:light-dark(#137A72,#2BB3A3);--neg:light-dark(#c4561f,#f08a52);--tot:light-dark(#0E3B3B,#6fb0a8);--mint:#8FDCCF}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
-.band{padding-block:24px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1240px;margin:0 auto;display:grid;gap:20px}
-.back{color:var(--pos);font-size:14px}
-h1{font:800 clamp(28px,3.6vw,40px)/1.1 Montserrat,sans-serif;letter-spacing:-.02em;color:var(--navy);margin:6px 0 0}
-.find{font-size:18px;margin:8px 0 0;max-width:75ch}
-.fake{font-size:13px;color:var(--muted);margin:4px 0 0}
-.ctrl{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end}
-label{display:grid;gap:4px;font-size:13px;color:var(--muted)}
-select{font:16px Inter,sans-serif;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-width:11em}
-input[type=range]{width:220px;accent-color:var(--pos);min-height:44px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px}
-.kpi{border-top:3px solid var(--navy);padding-top:8px}
-.kpi b{display:block;font:700 clamp(22px,2.4vw,28px) Montserrat,sans-serif;color:var(--navy);white-space:nowrap}
-.kpi span{font-size:13px;color:var(--muted)}
-.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px}
-.panel{border:1px solid var(--line);border-radius:12px;padding:20px}
-.panel h2{font:700 18px Montserrat,sans-serif;color:var(--navy);margin:0 0 4px}
-.fig{position:relative;height:300px;margin-top:10px}
-.fig svg{position:absolute;inset:0;width:100%;height:100%}
-.fig text{font:13px Inter,sans-serif;fill:var(--muted)}
-.scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:14px}
-th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-th:first-child,td:first-child{text-align:left}
-th{font-size:13px;color:var(--muted);font-weight:600}
-tfoot td{font-weight:700;border-top:2px solid var(--navy)}
-.p{color:var(--pos)}.n{color:var(--neg)}
-.rows{display:grid;gap:10px;margin-top:12px}
-.r{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) minmax(0,5em);gap:10px;align-items:center;font-size:14px}
-.tr{position:relative;height:12px;background:var(--soft);border-radius:3px}
-.tr i{position:absolute;left:0;top:0;bottom:0;border-radius:3px}
-.dual{display:grid;gap:3px}
-.r b{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--muted);margin-top:10px}
-.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
-.method{font-size:14px;color:var(--muted);display:grid;gap:6px}
-.method p{margin:0}
-@media(max-width:860px){.two{grid-template-columns:1fr}}
-@media(max-width:600px){.r{grid-template-columns:minmax(0,7em) minmax(0,1fr) minmax(0,4.5em);font-size:13px}table{font-size:13px}th,td{padding:6px}}
-
-.mat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
-.mat div{background:var(--soft);border-radius:8px;padding:14px}
-.mat b{display:block;font:700 26px Montserrat,sans-serif}
-.mat span{font-size:13px;color:var(--muted)}
-</style>
-</head>
-<body>
-<div class="band"><div class="wrap">
-<div>
-<a class="back" href="./">← Portfólio</a>
-<h1>Impacto de eventos com clientes</h1>
-<p class="find" id="find"></p>
-<p class="fake">12 eventos fictícios de relacionamento com empresas. Cada participação é um cliente em um evento, acompanhado de 3 meses antes a 2 meses depois. Dados gerados no navegador.</p>
+:root{--bg:#f1f7f6;--cd:#fff;--tx:#14213d;--mu:#5b6678;--bd:#dde2ea;--ac:#137A72;--g:#15803d;--y:#64748b;--r:#b91c1c;--gf:#15803d;--yf:#64748b;--rf:#b91c1c;--bf:#94a3b8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f172a;--cd:#1e293b;--tx:#e5e9f0;--mu:#9aa7bb;--bd:#334155;--ac:#2BB3A3;--g:#4ade80;--y:#94a3b8;--r:#f87171;--gf:#16a34a;--rf:#dc2626}}
+:root[data-theme="dark"]{--bg:#0f172a;--cd:#1e293b;--tx:#e5e9f0;--mu:#9aa7bb;--bd:#334155;--ac:#2BB3A3;--g:#4ade80;--y:#94a3b8;--r:#f87171;--gf:#16a34a;--rf:#dc2626}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+.w{max-width:1120px;margin:0 auto;padding:16px}
+h1{font-size:20px;margin:0}h2{font-size:15px;margin:0 0 4px}.mu{color:var(--mu);font-size:12.5px}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.badge{background:#fef3c7;color:#78350f;padding:3px 10px;border-radius:12px;font-size:12px;font-weight:500}
+.tabs{display:flex;gap:4px;margin:14px 0 10px;border-bottom:1px solid var(--bd)}
+.tabs button{background:none;border:0;padding:8px 14px;font:inherit;font-weight:500;color:var(--mu);cursor:pointer;border-bottom:2px solid transparent}
+.tabs button.on{color:var(--ac);border-color:var(--ac)}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:14px}
+label{display:flex;flex-direction:column;font-size:12px;color:var(--mu);gap:3px}
+select,input{font:inherit;color:var(--tx);background:var(--cd);border:1px solid var(--bd);border-radius:6px;padding:6px 8px}
+:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+.sec{background:var(--cd);border:1px solid var(--bd);border-radius:8px;padding:14px 16px;margin-bottom:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:14px}
+.k{background:var(--cd);border:1px solid var(--bd);border-radius:8px;padding:10px 14px}.k b{font-size:24px;font-weight:600;display:block}
+.sc{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:640px}
+th{text-align:left;font-size:12px;color:var(--mu);font-weight:500;padding:6px 8px;border-bottom:1px solid var(--bd)}
+td{padding:8px;border-bottom:1px solid var(--bd);vertical-align:middle}
+.bar{height:7px;border-radius:3px;margin:2px 0}
+.m{color:var(--g)}.p{color:var(--r)}.e{color:var(--y)}
+.pill{font-weight:500;white-space:nowrap}
+.sr{display:grid;grid-template-columns:170px 1fr 150px;gap:12px;align-items:center;margin:9px 0}
+.st{display:flex;height:26px;border-radius:4px;overflow:hidden;background:var(--bd)}
+.st button{border:0;color:#fff;font:inherit;font-size:12px;font-weight:500;cursor:pointer;padding:0;white-space:nowrap;overflow:hidden}
+.ch{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.ch button{border:1px solid var(--bd);background:var(--cd);color:var(--tx);border-radius:14px;padding:4px 12px;font:inherit;font-size:12.5px;cursor:pointer}
+.ch button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+tr.cl{cursor:pointer}tr.cl:hover td,tr.sel td{background:rgba(19,122,114,.1)}
+.al{background:rgba(217,119,6,.12);border-left:3px solid #d97706;padding:8px 12px;border-radius:4px;margin:8px 0;font-size:13px}
+.in{background:rgba(19,122,114,.1);border-left:3px solid var(--ac);padding:8px 12px;border-radius:4px;margin:8px 0;font-size:13px}
+details{margin-bottom:14px}summary{cursor:pointer;font-weight:500}
+.cf{display:grid;grid-template-columns:150px 90px 110px 160px;gap:8px;align-items:center;margin:6px 0}
+@media(max-width:700px){.sr{grid-template-columns:1fr}.cf{grid-template-columns:1fr 1fr}}
+</style></head><body><div class="w">
+<a href="./" style="color:var(--ac);font-size:14px">← Portfólio</a>
+<div class="top" style="margin-top:6px"><div><h1>Evolução financeira de clientes após eventos</h1><div class="mu">Comparativo: M−3 a M−1 (Antes) × M0 a M+2 (Evento + 2 meses)</div></div><span class="badge">Dados fictícios — ilustrativos</span></div>
+<div class="tabs"><button id="t1" onclick="S.tab=1;R()">Visão geral</button><button id="t2" onclick="S.tab=2;R()">Detalhamento por cliente</button></div>
+<div class="f" id="flt"></div>
+<main id="app"></main>
+<details class="sec"><summary>Regras de classificação (tolerância de estabilidade e sentido da melhora)</summary><div id="cfg"></div></details>
+<details class="sec"><summary>Como interpretar cada visualização</summary><div class="mu" style="margin-top:8px">
+<p><b>Comparativo:</b> média mensal por cliente, sempre sobre os mesmos clientes nos dois períodos; a variação % sai das médias agregadas. Cada indicador mantém sua unidade (R$ ou quantidade). Saldos (Aplicação, Empresas Ligadas) são médias de posições, nunca somas de meses.</p>
+<p><b>Comportamento:</b> cada barra soma 100% dos clientes com os seis meses válidos. Clique num trecho para ver quais clientes o compõem.</p>
+<p><b>Evolução mensal:</b> mesma base de clientes nos seis pontos. Se a linha sobe em M0 e volta em M+1/M+2, o efeito foi pontual; se continua subindo, foi sustentado.</p>
+<p><b>Detalhamento:</b> uma linha por participação (evento + cliente). Um mesmo cliente pode aparecer mais de uma vez.</p>
+<p><b>Atenção:</b> trata-se de evolução observada após a participação. O comparativo antes/depois, isoladamente, não comprova que o evento causou a mudança.</p></div></details>
 </div>
-<div class="ctrl">
-<label for="ind">Indicador<select id="ind"></select></label>
-<label for="ev">Evento<select id="ev"><option value="">Todos</option></select></label>
-<label for="ac">Acompanhamento<select id="ac"><option value="c">Só completo (6 meses)</option><option value="">Todos disponíveis</option></select></label>
-</div>
-<div class="kpis" id="kpis"></div>
-<div class="two">
-<section class="panel">
-<h2>Evolução relativa ao período antes do evento</h2>
-<p class="fake">Média dos clientes, com a média de M−3 a M−1 igual a 100. M0 é o mês do evento.</p>
-<div class="fig" id="fig" role="img" aria-label="Linha de evolução do indicador de M-3 a M+2"><svg></svg></div>
-</section>
-<section class="panel">
-<h2>Comportamento dos clientes</h2>
-<p class="fake">Média depois (M+1 e M+2) contra média antes (M−3 a M−1). Variação acima de 5% conta como melhora.</p>
-<div class="mat" id="mat"></div>
-<div id="sal" style="margin-top:14px;font-size:15px"></div>
-</section>
-</div>
-<section class="panel">
-<h2>Participações com maior variação</h2>
-<div class="scroll"><table id="tb"></table></div>
-</section>
-<section class="panel method">
-<h2>Regras</h2>
-<p>Um mesmo cliente pode ir a vários eventos; cada participação é avaliada na sua própria janela, de 3 meses antes a 2 meses depois do mês do evento.</p>
-<p>Acompanhamento completo exige os 6 meses de dados. Participações recentes ainda sem M+2 entram só na visão "Todos disponíveis".</p>
-</section>
-</div></div>
 <script>
-{
-let seed=1907;
-const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
-const nrm=()=>Math.sqrt(-2*Math.log(rnd()||1e-9))*Math.cos(2*Math.PI*rnd());
-const CID=['Campinas','Recife','Curitiba','Goiânia','Belém','Porto Alegre','Salvador','Ribeirão Preto','Joinville','Fortaleza','Uberlândia','Manaus'];
-const IND=[['cap','Captação',0.09],['srv','Receita de serviços',0.05],['cre','Carteira de crédito',0.04],['ren','Rentabilidade',0.06]];
-const EV=CID.map((c,i)=>({id:i,n:'Encontro de Negócios '+c}));
-const P=[];let cid=0;
-EV.forEach(e=>{const n=25+Math.floor(rnd()*45);for(let k=0;k<n;k++){
-  const c=rnd()<0.15&&cid>20?Math.floor(rnd()*cid):cid++,full=rnd()>0.22,v={};
-  IND.forEach(([key,,eff])=>{const base=Math.exp(4+nrm()*0.9),lift=eff+nrm()*0.14;
-    v[key]=[-3,-2,-1,0,1,2].map(m=>(full||m<1)?base*(1+(m>0?lift*(m/2+0.5):0)+nrm()*0.06):null);});
-  P.push({c:'Cliente '+String(c+1).padStart(4,'0'),e:e.id,full,v});}});
-const $=id=>document.getElementById(id);
-const f1=n=>n.toLocaleString('pt-BR',{maximumFractionDigits:1});
-$('ind').innerHTML=IND.map(i=>'<option value="'+i[0]+'">'+i[1]+'</option>').join('');
-$('ev').innerHTML+=EV.map(e=>'<option value="'+e.id+'">'+e.n+'</option>').join('');
-const mean=a=>{const x=a.filter(z=>z!==null);return x.length?x.reduce((p,q)=>p+q,0)/x.length:null;};
-let curve=[];
-function drawFig(){
-  const s=$('fig').querySelector('svg'),W=s.clientWidth,H=s.clientHeight,m={l:44,r:56,t:20,b:34};
-  if(!curve.length){s.innerHTML='';return;}
-  const vals=curve.filter(v=>v!==null),lo=Math.min(90,...vals)-2,hi=Math.max(...vals)+4;
-  const x=i=>m.l+i*(W-m.l-m.r)/5,y=v=>m.t+(hi-v)/(hi-lo)*(H-m.t-m.b);
-  let o='<rect x="'+x(3)+'" y="'+m.t+'" width="'+(x(5)-x(3))+'" height="'+(H-m.t-m.b)+'" fill="var(--mint)" opacity=".18"/>';
-  [100,Math.round(hi/5)*5].forEach(t=>{o+='<line x1="'+m.l+'" x2="'+(W-m.r)+'" y1="'+y(t)+'" y2="'+y(t)+'" stroke="var(--line)"/><text x="'+(m.l-6)+'" y="'+(y(t)+4)+'" text-anchor="end">'+t+'</text>';});
-  o+='<line x1="'+x(3)+'" x2="'+x(3)+'" y1="'+m.t+'" y2="'+(H-m.b)+'" stroke="var(--muted)" stroke-dasharray="4 4"/><text x="'+(x(3)+6)+'" y="'+(m.t+12)+'">evento</text>';
-  o+='<path d="'+curve.map((v,i)=>(i?'L':'M')+x(i)+' '+y(v)).join(' ')+'" stroke="var(--pos)" stroke-width="3" fill="none"/>';
-  curve.forEach((v,i)=>{o+='<circle cx="'+x(i)+'" cy="'+y(v)+'" r="5" fill="var(--pos)"/><text x="'+x(i)+'" y="'+(H-12)+'" text-anchor="middle">M'+(i<3?'−'+(3-i):i===3?'0':'+'+(i-3))+'</text>';});
-  o+='<text x="'+(x(5)+8)+'" y="'+(y(curve[5])+5)+'" style="fill:var(--navy);font-weight:600">'+f1(curve[5])+'</text>';
-  s.innerHTML=o;
-}
-function draw(){
-  const k=$('ind').value,ev=$('ev').value,ac=$('ac').value,nm=IND.find(i=>i[0]===k)[1];
-  const L=P.filter(p=>(ev===''||p.e===+ev)&&(!ac||p.full));
-  const rows=L.map(p=>{const a=mean(p.v[k].slice(0,3)),d=mean(p.v[k].slice(4));return {p,a,d,dl:d===null?null:d/a-1};}).filter(r=>r.dl!==null);
-  const A=rows.reduce((s,r)=>s+r.a,0)/rows.length;
-  curve=[0,1,2,3,4,5].map(i=>{const x=L.map(p=>p.v[k][i]).filter(z=>z!==null);return x.length?x.reduce((a,b)=>a+b,0)/x.length/A*100:null;});
-  if(curve.some(v=>v===null))curve=curve.map(v=>v===null?100:v);
-  const up=rows.filter(r=>r.dl>0.05).length,dn=rows.filter(r=>r.dl<-0.05).length,st=rows.length-up-dn,pc=n=>rows.length?n/rows.length*100:0;
-  const evs=new Set(L.map(p=>p.e)).size,cls=new Set(L.map(p=>p.c)).size;
-  $('kpis').innerHTML=[[evs,'eventos'],[cls,'clientes'],[L.length,'participações'],[f1(P.filter(p=>(ev===''||p.e===+ev)&&p.full).length/P.filter(p=>ev===''||p.e===+ev).length*100)+'%','com acompanhamento completo']].map(x=>'<div class="kpi"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('');
-  $('find').textContent=nm+' ficou em '+f1(curve[5])+' dois meses depois do evento (antes = 100). '+f1(pc(up))+'% das participações melhoraram e '+f1(pc(dn))+'% pioraram.';
-  $('mat').innerHTML='<div><b class="p">'+f1(pc(up))+'%</b><span>melhoraram ('+up+')</span></div><div><b>'+f1(pc(st))+'%</b><span>estáveis ('+st+')</span></div><div><b class="n">'+f1(pc(dn))+'%</b><span>pioraram ('+dn+')</span></div>';
-  const sal=pc(up)-pc(dn);
-  $('sal').innerHTML='Saldo: <b class="'+(sal>=0?'p':'n')+'">'+(sal>=0?'+':'')+f1(sal)+' p.p.</b> (melhoraram − pioraram)';
-  drawFig();
-  const tp=rows.slice().sort((a,b)=>Math.abs(b.dl)-Math.abs(a.dl)).slice(0,10);
-  $('tb').innerHTML='<thead><tr><th>Cliente</th><th>Evento</th><th>Média antes</th><th>Média depois</th><th>Variação</th></tr></thead><tbody>'+tp.map(r=>'<tr><td>'+r.p.c+'</td><td style="text-align:left">'+EV[r.p.e].n+'</td><td>'+f1(r.a)+'</td><td>'+f1(r.d)+'</td><td class="'+(r.dl>=0?'p':'n')+'">'+(r.dl>=0?'+':'')+f1(r.dl*100)+'%</td></tr>').join('')+'</tbody>';
-}
-['ind','ev','ac'].forEach(i=>$(i).addEventListener('change',draw));
-const ro=new ResizeObserver(drawFig);ro.observe($('fig'));
-draw();
-}
-</script>
-</body>
-</html>
+const IND=[{n:'Receita (ROB)',u:'R$',t:'fluxo'},{n:'Captação',u:'R$',t:'fluxo'},{n:'Aplicação',u:'R$',t:'saldo'},{n:'Serviços',u:'qtd',t:'fluxo'},{n:'Empresas Ligadas',u:'qtd',t:'saldo'}];
+const ML=['M−3','M−2','M−1','M0','M+1','M+2'],NOW=2026*12+9;
+const mi=m=>+m.slice(0,4)*12+ +m.slice(5,7)-1;
+const EV=[['Summit Varejo','2026-02-12',140],['Encontro Agro','2026-04-15',95],['Fórum Indústria','2026-06-10',210],['Workshop Tributário','2026-07-22',60],['Conexão PMEs','2026-09-18',120]].map((e,k)=>({id:k,n:e[0],d:e[1],m:e[1].slice(0,7),p:e[2],inc:mi(e[1])+2>=NOW}));
+let sd=7;const rn=()=>{sd|=0;sd=sd+0x6D2B79F5|0;let t=Math.imul(sd^sd>>>15,1|sd);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const CN=[],REC=[];
+for(let c=0;c<36;c++){const cn='Empresa '+String(c+1).padStart(2,'0');rn();rn();CN.push(cn);
+EV.forEach(e=>{if(rn()>.5)return;const base=[2e4+rn()*13e4,15e3+rn()*185e3,2e5+rn()*18e5,Math.round(3+rn()*22),Math.floor(rn()*5)];
+const v=base.map((b,i)=>{const r=rn(),L=r<.22?.25+rn()*.5:r<.3?-(.15+rn()*.3):(rn()-.5)*.05;return[0,1,2,3,4,5].map(k=>{if(e.inc&&k>=4||rn()<.03)return null;let x=b*(k>=3?1+L*[1.2,1,.9][k-3]:1)*(1+(rn()-.5)*.06);return i>2?Math.round(x):x})});
+REC.push({id:REC.length,c:cn,e,v})})}
+const S={tab:1,ev:'all',from:'2026-01',to:'2026-12',cn:'all',i:0,cls:'all',sort:'up',sel:null,cfg:IND.map(()=>({tol:5,mode:'%',up:true}))};
+const $=s=>document.querySelector(s),nf=(v,d)=>v.toLocaleString('pt-BR',{maximumFractionDigits:d});
+function F(i,v,sg){if(v==null)return'—';const a=Math.abs(v),s=v<0?'−':sg&&v>0?'+':'';if(IND[i].u=='R$')return s+'R$ '+(a>=1e6?nf(a/1e6,2)+' mi':a>=1e3?nf(a/1e3,1)+' mil':nf(a,0));return s+nf(a,1)}
+const P=(p,b)=>b==0?'Sem base para variação percentual':b<0?'Base negativa: % não aplicável':(p>0?'+':p<0?'−':'')+nf(Math.abs(p*100),1)+'%';
+function cl(i,b,a){const c=S.cfg[i],d=a-b;let st=c.mode=='%'?(b>0?Math.abs(d/b)*100<=c.tol:d==0):Math.abs(d)<=c.tol;return st?'e':((d>0)==c.up?'m':'p')}
+const IC={m:'▲ Melhorou',e:'● Estável',p:'▼ Piorou'},av=a=>a.reduce((x,y)=>x+y,0)/a.length;
+const an=(r,i)=>{const v=r.v[i];if(r.e.inc||v.some(x=>x==null))return null;const b=av(v.slice(0,3)),a=av(v.slice(3));return{r,b,a,d:a-b,p:b>0?(a-b)/b:null,c:cl(i,b,a),v}};
+const stat=(r,i)=>{if(r.e.inc)return'Janela até M+2 incompleta';const m=r.v[i].map((x,k)=>x==null?ML[k]:'').filter(Boolean);return m.length?'Faltam dados: '+m.join(', '):'Completo'};
+const ov=r=>REC.some(o=>o!==r&&o.c==r.c&&Math.abs(mi(o.e.m)-mi(r.e.m))<=5);
+function agg(i,L){const V=L.map(r=>an(r,i)).filter(Boolean),n=V.length;if(!n)return{n:0,V};const b=av(V.map(x=>x.b)),a=av(V.map(x=>x.a));return{n,V,b,a,d:a-b,p:b>0?(a-b)/b:null,c:cl(i,b,a),ser:[0,1,2,3,4,5].map(k=>av(V.map(x=>x.v[k])))}}
+const list=()=>REC.filter(r=>(S.ev=='all'||r.e.id==S.ev)&&r.e.m>=S.from&&r.e.m<=S.to&&(S.cn=='all'||r.c==S.cn));
+function lc(ser,i,h=250){const W=660,L=76,Rr=16,T=28,B=30,x=k=>L+k*(W-L-Rr)/5,all=ser.flatMap(s=>s.vals);let mn=Math.min(...all),mx=Math.max(...all);const pd=(mx-mn)*.18||1;mn-=pd;mx+=pd;if(Math.min(...all)>=0&&mn<0)mn=0;const y=v=>T+(h-T-B)*(1-(v-mn)/(mx-mn));
+let s=`<svg viewBox="0 0 ${W} ${h}" width="100%" role="img" aria-label="Evolução mensal">`;
+s+=`<rect x="${x(3)-26}" y="${T-14}" width="${x(5)-x(3)+52}" height="${h-T-B+14}" fill="var(--ac)" opacity=".09"/><text x="${x(4)}" y="${T-4}" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ac)">Evento + 2 meses</text><text x="${x(1)}" y="${T-4}" text-anchor="middle" font-size="11" fill="var(--mu)">Antes</text>`;
+[0,.5,1].forEach(t=>{const v=mn+(mx-mn)*t;s+=`<line x1="${L}" x2="${W-Rr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--bd)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end" font-size="10" fill="var(--mu)">${F(i,v)}</text>`});
+s+=`<line x1="${x(3)}" x2="${x(3)}" y1="${T}" y2="${h-B}" stroke="var(--ac)" stroke-dasharray="4 3"/>`;
+ML.forEach((m,k)=>s+=`<text x="${x(k)}" y="${h-10}" text-anchor="middle" font-size="11" fill="${k==3?'var(--ac)':'var(--mu)'}" font-weight="${k==3?700:400}">${m}</text>`);
+ser.forEach((q,j)=>{s+=`<polyline fill="none" stroke="${q.col}" stroke-width="${j?1.6:2.5}" ${q.dash?'stroke-dasharray="5 4"':''} points="${q.vals.map((v,k)=>x(k)+','+y(v)).join(' ')}"/>`;
+q.vals.forEach((v,k)=>{s+=`<circle cx="${x(k)}" cy="${y(v)}" r="${k==3?6:3.5}" fill="${k==3?'var(--cd)':q.col}" stroke="${q.col}" stroke-width="2"/>`;if(!j)s+=`<text x="${x(k)}" y="${y(v)-11}" text-anchor="middle" font-size="10.5" fill="var(--tx)">${F(i,v)}</text>`})});
+return s+'</svg>'+`<div class="mu">${ser.map(q=>`<span style="color:${q.col}">${q.dash?'╌╌':'━━'}</span> ${q.name}`).join('&nbsp;&nbsp;&nbsp;')}</div>`}
+function R(){$('#t1').className=S.tab==1?'on':'';$('#t2').className=S.tab==2?'on':'';const L=list(),i=S.i,A=agg(i,L);let h='';
+const evs=[...new Set(L.map(r=>r.e))],ok=L.filter(r=>IND.every((_,k)=>an(r,k)));
+if(S.tab==1){
+h+=`<div class="cards"><div class="k"><span class="mu">Eventos selecionados</span><b>${evs.length}</b></div><div class="k"><span class="mu">Clientes distintos</span><b>${new Set(L.map(r=>r.c)).size}</b></div><div class="k"><span class="mu">Participantes informados (1× por evento)</span><b>${evs.reduce((s,e)=>s+e.p,0)}</b></div><div class="k"><span class="mu">Participações com comparação completa (todos os indicadores)</span><b>${ok.length}</b><span class="mu">de ${L.length} participações analisadas; um cliente pode repetir</span></div></div>`;
+evs.filter(e=>e.inc).forEach(e=>h+=`<div class="al">⚠ <b>${e.n}</b>: janela até M+2 ainda incompleta — fora do comparativo completo.</div>`);
+const exc=L.length-A.n,ovn=A.V.filter(x=>ov(x.r)).length;
+h+=`<div class="mu" style="margin-bottom:10px">Indicador ${IND[i].n}: ${exc} de ${L.length} registros excluídos por falta de dados (${L.length?nf(exc/L.length*100,1):0}%).${ovn?` ⚠ ${ovn} participações com janelas sobrepostas (mesmo cliente em eventos com menos de 6 meses de distância).`:''}</div>`;
+h+=`<section class="sec"><h2>Comparativo dos indicadores</h2><div class="mu">Média mensal por cliente, mesma base de clientes nos dois períodos.</div><div class="sc"><table><tr><th>Indicador</th><th>Média mensal por cliente antes</th><th>Média mensal por cliente em “Evento + 2 meses”</th><th>Variação absoluta</th><th>Variação percentual</th></tr>`;
+IND.forEach((d,k)=>{const a=agg(k,L);if(!a.n){h+=`<tr><td>${d.n}</td><td colspan=4 class="mu">Sem clientes com dados completos</td></tr>`;return}const mx=Math.max(a.a,a.b)||1,w=v=>Math.max(0,v/mx*100);
+h+=`<tr><td><b>${d.n}</b><div class="mu">${d.u=='R$'?'R$':'quantidade'} · ${d.t} · n=${a.n}</div></td><td>${F(k,a.b)}<div class="bar" style="width:${w(a.b)}%;background:var(--bf)"></div></td><td>${F(k,a.a)}<div class="bar" style="width:${w(a.a)}%;background:var(--ac)"></div></td><td class="${a.c}">${F(k,a.d,1)}</td><td class="${a.c} pill">${IC[a.c].split(' ')[0]} ${P(a.p,a.b)}</td></tr>`});
+h+=`</table></div></section><section class="sec"><h2>Comportamento dos clientes</h2><div class="mu">100% = clientes com os seis meses válidos. Clique num trecho para ver os clientes.</div>`;
+IND.forEach((d,k)=>{const a=agg(k,L);if(!a.n)return;const c={m:0,e:0,p:0};a.V.forEach(x=>c[x.c]++);const t=S.cfg[k];
+h+=`<div class="sr"><div><b>${d.n}</b><div class="mu">Tolerância: ±${t.tol}${t.mode=='%'?'%':' '+(d.u=='R$'?'R$':'un.')} · aumento ${t.up?'é melhora':'é piora'}</div></div><div class="st">${['m','e','p'].map(q=>c[q]?`<button style="width:${c[q]/a.n*100}%;background:var(--${q=='m'?'gf':q=='e'?'yf':'rf'})" onclick="go(${k},'${q}')" title="${IC[q]}: ${c[q]} clientes">${IC[q].split(' ')[0]} ${nf(c[q]/a.n*100,0)}% (${c[q]})</button>`:'').join('')}</div><div class="mu">Total analisado: ${a.n}</div></div>`});
+h+=`</section><section class="sec"><h2>Evolução mensal — ${IND[i].n}</h2><div class="mu">Média mensal por cliente, mesma base (n=${A.n}) nos seis pontos.</div>`;
+if(A.n){const st=A.V.filter(x=>x.c=='e').length;if(A.c=='m'&&st/A.n>.5)h+=`<div class="in">A média cresceu (${P(A.p,A.b)}), mas ${nf(st/A.n*100,0)}% dos clientes ficaram estáveis. <a href="#" onclick="go(${i},'m');return false">Ver quem puxou o resultado</a></div>`;
+const s=A.ser,c3=s[3]>s[2]&&s[4]<s[3]&&s[5]<s[3];h+=`<div class="mu">${c3?'Pico em M0 com retração nos meses seguintes: efeito possivelmente pontual.':s[5]>=s[4]&&s[4]>=s[3]&&s[3]>s[2]?'Crescimento continuou nos dois meses seguintes.':'Sem padrão claro de continuidade.'}</div>`+lc([{name:'Média por cliente',vals:s,col:'var(--ac)'}],i)}else h+='<p class="mu">Sem dados válidos para os filtros.</p>';h+='</section>'}
+else{
+const rows=L.map(r=>an(r,i)||{r,x:1}),V=rows.filter(x=>!x.x&&(S.cls=='all'||x.c==S.cls)).sort((a,b)=>S.sort=='up'?b.d-a.d:a.d-b.d),X=rows.filter(x=>x.x);
+if(!V.some(x=>x.r.id==S.sel))S.sel=V[0]?V[0].r.id:null;
+h+=`<section class="sec"><h2>Participações — ${IND[i].n}</h2><div class="mu">Cada linha é uma participação (evento + cliente); o mesmo cliente pode aparecer mais de uma vez. Tolerância: ±${S.cfg[i].tol}${S.cfg[i].mode=='%'?'%':' un.'}.</div>
+<div class="ch">${[['all','Todos'],['m','▲ Melhorou'],['e','● Estável'],['p','▼ Piorou']].map(q=>`<button class="${S.cls==q[0]?'on':''}" onclick="S.cls='${q[0]}';R()">${q[1]}</button>`).join('')}<span style="flex:1"></span><button class="${S.sort=='up'?'on':''}" onclick="S.sort='up';R()">Maiores aumentos</button><button class="${S.sort=='down'?'on':''}" onclick="S.sort='down';R()">Maiores quedas</button></div>
+<div class="sc"><table><tr><th>Cliente</th><th>Evento</th><th>Média antes</th><th>Média em Evento + 2 meses</th><th>Var. absoluta</th><th>Var. %</th><th>Comportamento</th><th>Disponibilidade</th></tr>`;
+V.forEach(x=>h+=`<tr class="cl ${x.r.id==S.sel?'sel':''}" onclick="S.sel=${x.r.id};R()"><td>${x.r.c}</td><td>${x.r.e.n}</td><td>${F(i,x.b)}</td><td>${F(i,x.a)}</td><td class="${x.c}">${F(i,x.d,1)}</td><td>${P(x.p,x.b)}</td><td class="${x.c} pill">${IC[x.c]}</td><td>Completo${ov(x.r)?' · ⚠ janelas sobrepostas':''}</td></tr>`);
+X.forEach(x=>h+=`<tr style="opacity:.6"><td>${x.r.c}</td><td>${x.r.e.n}</td><td colspan=5 class="mu">Fora do comparativo</td><td>${stat(x.r,i)}</td></tr>`);
+h+=`</table></div><div class="mu" style="margin-top:6px">${V.length} participações exibidas · ${X.length} excluídas por falta de dados (${rows.length?nf(X.length/rows.length*100,1):0}%).</div></section>`;
+const s=V.find(x=>x.r.id==S.sel);if(s){h+=`<section class="sec"><h2>${s.r.c} — ${s.r.e.n}</h2><div class="mu">Evolução nos seis meses (${IND[i].n}) frente à média da base filtrada.</div>`+lc([{name:'Cliente selecionado',vals:s.v,col:'var(--ac)'},{name:'Média da base',vals:agg(i,L).ser,col:'var(--y)',dash:1}],i)+'</section>'}}
+$('#app').innerHTML=h}
+function go(k,c){S.i=k;S.cls=c;S.tab=2;$('#fi').value=k;R()}
+$('#flt').innerHTML=`<label>Evento<select onchange="S.ev=this.value;R()"><option value="all">Todos</option>${EV.map(e=>`<option value="${e.id}">${e.n}</option>`).join('')}</select></label><label>Eventos a partir de<input type="month" value="${S.from}" onchange="S.from=this.value||'0000-00';R()"></label><label>Eventos até<input type="month" value="${S.to}" onchange="S.to=this.value||'9999-12';R()"></label><label>Cliente<select onchange="S.cn=this.value;R()"><option value="all">Todos</option>${CN.map(c=>`<option>${c}</option>`).join('')}</select></label><label>Indicador<select id="fi" onchange="S.i=+this.value;S.cls='all';R()">${IND.map((d,k)=>`<option value="${k}">${d.n}</option>`).join('')}</select></label>`;
+$('#cfg').innerHTML='<div class="mu" style="margin:8px 0">Defina por indicador a tolerância de estabilidade (absoluta ou percentual) e se o aumento representa melhora.</div>'+IND.map((d,k)=>`<div class="cf"><b>${d.n}</b><input type="number" min="0" step="any" value="5" aria-label="Tolerância ${d.n}" onchange="S.cfg[${k}].tol=Math.abs(+this.value);R()"><select aria-label="Modo" onchange="S.cfg[${k}].mode=this.value;R()"><option value="%">% da média antes</option><option value="abs">absoluta (${d.u=='R$'?'R$':'un.'})</option></select><select aria-label="Sentido" onchange="S.cfg[${k}].up=this.value=='1';R()"><option value="1">Aumento = melhora</option><option value="0">Aumento = piora</option></select></div>`).join('');
+R();
+</script></body></html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Rentabilidade por Faixa</title>
+<title>Faixa de Rentabilidade</title>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#061312);--ink:light-dark(#0b2422,#e6f2f0);--navy:light-dark(#0E3B3B,#8FDCCF);--muted:light-dark(#44605b,#a3bdb8);--line:light-dark(#d3e4e1,#1a3533);--soft:light-dark(#f1f7f6,#0b1d1d);--pos:light-dark(#137A72,#2BB3A3);--neg:light-dark(#c4561f,#f08a52);--tot:light-dark(#0E3B3B,#6fb0a8);--mint:#8FDCCF}
@@ -51,85 +51,90 @@ tfoot td{font-weight:700;border-top:2px solid var(--navy)}
 @media(max-width:860px){.two{grid-template-columns:1fr}}
 @media(max-width:600px){.r{grid-template-columns:minmax(0,7em) minmax(0,1fr) minmax(0,4.5em);font-size:13px}table{font-size:13px}th,td{padding:6px}}
 
+.ft th,.ft td{padding:6px 8px;font-size:13px}
+.ft thead th{background:var(--navy);color:var(--bg);text-align:center;border-left:2px solid var(--bg)}
+.ft thead tr:first-child th{font:700 13px Montserrat,sans-serif}
+.ft td{text-align:center}
+.ft td:first-child,.ft th:first-child{text-align:left;position:sticky;left:0;background:var(--bg);z-index:1}
+.ft thead th:first-child{background:var(--navy)}
+.ft .new{background:color-mix(in srgb,var(--mint) 35%,var(--bg));font-weight:600}
+.ft thead .new{background:var(--pos);color:#fff}
+.ft .hl{background:color-mix(in srgb,var(--mint) 55%,var(--bg))}
+.ft .neg{color:var(--neg)}
+.ft tbody tr:nth-child(even) td{background:var(--soft)}
+.ft tbody tr:nth-child(even) td.new{background:color-mix(in srgb,var(--mint) 35%,var(--soft))}
+.ft tbody tr:nth-child(even) td.hl{background:color-mix(in srgb,var(--mint) 55%,var(--soft))}
+.ft tfoot td{background:var(--navy);color:var(--bg);text-align:center}
+.ft tfoot td:first-child{background:var(--navy)}
+.kt th,.kt td{text-align:center}
+.kt td:first-child{text-align:left;font-weight:600}
 </style>
 </head>
 <body>
 <div class="band"><div class="wrap">
 <div>
 <a class="back" href="./">← Portfólio</a>
-<h1>Rentabilidade por faixa de faturamento</h1>
+<h1>Faixa de rentabilidade por cliente</h1>
 <p class="find" id="find"></p>
-<p class="fake">Carteira fictícia de 3.000 empresas clientes de um banco fictício, 12 meses, R$ mil. Dados gerados no navegador, sem relação com nenhuma instituição real.</p>
+<p class="fake">Carteira fictícia de empresas de um banco fictício. Receita (ROB) média mensal dos últimos 6 meses por cliente, em R$. Dados gerados no navegador, sem relação com nenhuma instituição real.</p>
 </div>
 <div class="ctrl">
-<label for="esq">Faixas<select id="esq"><option value="porte">Por porte (limites legais públicos)</option><option value="quintil">Por quintis da carteira</option></select></label>
-<label for="reg">Região<select id="reg"><option value="">Todas</option></select></label>
-</div>
-<div class="kpis" id="kpis"></div>
-<div class="two">
-<section class="panel">
-<h2>Quem são os clientes e quem gera a margem</h2>
-<p class="fake">Participação de cada faixa no número de clientes e na margem de contribuição.</p>
-<div class="rows" id="dual"></div>
-<div class="legend"><span><i style="background:var(--line)"></i>% dos clientes</span><span><i style="background:var(--pos)"></i>% da margem</span></div>
-</section>
-<section class="panel">
-<h2>Margem por cliente</h2>
-<p class="fake">Receita menos custo de servir, média por cliente em R$ mil por ano.</p>
-<div class="rows" id="mpc"></div>
-</section>
+<label for="mes">Mês de referência<select id="mes"><option value="0">Ago/26</option><option value="1">Jul/26</option><option value="2">Jun/26</option></select></label>
 </div>
 <section class="panel">
-<h2>Detalhe por faixa</h2>
-<div class="scroll"><table id="tb"></table></div>
+<h2>Indicadores por segmento</h2>
+<div class="scroll"><table class="kt" id="kt"></table></div>
+</section>
+<section class="panel">
+<h2>Distribuição dos clientes por faixa de ROB</h2>
+<p class="fake">Em destaque, as 3 faixas com mais clientes em cada segmento. As colunas em verde são o recorte proposto: clientes de Médias empresas com faturamento acima de R$ 4,8 mi.</p>
+<div class="scroll"><table class="ft" id="ft"></table></div>
 </section>
 <section class="panel method">
 <h2>Como ler</h2>
-<p>Receita é o que o cliente gera para o banco no ano (juros, tarifas e serviços). Custo de servir reúne atendimento, operação e risco. Margem de contribuição = receita − custo de servir.</p>
-<p>Na visão por porte, as faixas seguem limites públicos de faturamento. Na visão por quintis, cada faixa tem 20% dos clientes, o que deixa a concentração mais evidente.</p>
+<p>ROB médio (6m) é a média mensal da receita gerada pelo cliente nos últimos 6 meses. Lucro bruto = ROB − custo de servir. Índice de eficiência = custo de servir ÷ ROB: quanto menor, melhor.</p>
+<p>% Repre é a participação da faixa no total de clientes do segmento. O recorte de faturamento acima de R$ 4,8 mi usa o limite público de empresa de pequeno porte e mostra quanto de cada faixa já é cliente de maior porte.</p>
 </section>
 </div></div>
 <script>
 {
-let seed=4242;
-const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
-const nrm=()=>Math.sqrt(-2*Math.log(rnd()||1e-9))*Math.cos(2*Math.PI*rnd());
-const REG=['Sul','Sudeste','Centro-Oeste','Nordeste','Norte'];
-const cli=[];
-for(let i=0;i<3000;i++){
-  const fat=Math.exp(14.6+nrm()*1.7);
-  const rec=(fat*0.0035*(0.5+rnd())+1800+rnd()*2500)/1000;
-  const cus=(3200+rnd()*1800+fat*0.0007*(0.6+rnd()*0.8))/1000;
-  cli.push({fat,rec,cus,reg:REG[Math.floor(rnd()*5)]});
-}
-const PORTE=[['Até R$ 360 mil',0,360e3],['R$ 360 mil a 4,8 mi',360e3,4.8e6],['R$ 4,8 a 30 mi',4.8e6,30e6],['R$ 30 a 300 mi',30e6,300e6],['Acima de R$ 300 mi',300e6,Infinity]];
 const $=id=>document.getElementById(id);
+const BANDS=[['Acima de R$ 4.500',4500,Infinity],['R$ 4.000 a 4.500',4000,4500],['R$ 3.500 a 4.000',3500,4000],['R$ 3.000 a 3.500',3000,3500],['R$ 2.500 a 3.000',2500,3000],['R$ 2.000 a 2.500',2000,2500],['R$ 1.500 a 2.000',1500,2000],['R$ 1.000 a 1.500',1000,1500],['R$ 500 a 1.000',500,1000],['R$ 200 a 500',200,500],['R$ 100 a 200',100,200],['R$ 50 a 100',50,100],['R$ 20 a 50',20,50],['R$ 10 a 20',10,20],['R$ 5 a 10',5,10],['R$ 0 a 5',0.0001,5],['R$ 0',0,0.0001],['−R$ 500 a 0',-500,0],['−R$ 1.000 a −500',-1000,-500],['−R$ 2.000 a −1.000',-2000,-1000],['Abaixo de −R$ 2.000',-Infinity,-2000]];
+const SEG=[{n:'Médias empresas',N:21000,mu:7.4,sg:1.25,z:.03,ng:.05,cs:640},{n:'Pequenas empresas',N:64000,mu:6.0,sg:1.35,z:.05,ng:.06,cs:210},{n:'Microempreendedores',N:118000,mu:3.5,sg:1.3,z:.16,ng:.05,cs:18},{n:'Digital PJ',N:52000,mu:4.4,sg:1.4,z:.12,ng:.05,cs:35}];
 const f0=n=>Math.round(n).toLocaleString('pt-BR');
-const f1=n=>n.toLocaleString('pt-BR',{maximumFractionDigits:1});
-const fm=v=>v>=1e6?f1(v/1e6)+' mi':f0(v/1e3)+' mil';
-$('reg').innerHTML+=REG.map(r=>'<option>'+r+'</option>').join('');
-function bands(set){
-  if($('esq').value==='porte')return PORTE;
-  const s=set.map(c=>c.fat).sort((a,b)=>a-b),q=k=>s[Math.floor(s.length*k)];
-  const cut=[0,q(.2),q(.4),q(.6),q(.8),Infinity];
-  return [0,1,2,3,4].map(i=>[(i+1)+'º quintil ('+(i<4?'até R$ '+fm(cut[i+1]):'acima de R$ '+fm(cut[4]))+')',cut[i],cut[i+1]]);
+const f2=n=>n.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fp=n=>(n*100).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
+const fr=n=>(n<0?'−':'')+'R$ '+f2(Math.abs(n));
+function sim(m){
+  let seed=9001+m*131;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;const nrm=()=>Math.sqrt(-2*Math.log(rnd()||1e-9))*Math.cos(2*Math.PI*rnd());
+  return SEG.map((s,si)=>{const K=12000,w=s.N*(1+(rnd()-.5)*.02)/K,b=BANDS.map(()=>({n:0,sum:0,big:0}));let tot=0,cost=0,above=0;
+    for(let k=0;k<K;k++){const u=rnd();let r=u<s.z?0:u<s.z+s.ng?-Math.exp(5.2+nrm()*1.1):Math.exp(s.mu+m*.01+nrm()*s.sg);
+      const c=s.cs*(0.6+rnd()*0.8);tot+=r;cost+=c;if(r>c)above++;
+      const i=BANDS.findIndex(x=>r>=x[1]&&r<x[2]);b[i].n+=w;b[i].sum+=r*w;
+      if(si===0&&rnd()<Math.min(.95,.12+Math.max(0,r)/5000))b[i].big+=w;}
+    const N=b.reduce((a,x)=>a+x.n,0);
+    return {n:s.n,b,N,mean:tot/K,cost:cost/K,above:above/K};});
 }
 function draw(){
-  const rg=$('reg').value,set=cli.filter(c=>!rg||c.reg===rg),B=bands(set);
-  const g=B.map(b=>{const l=set.filter(c=>c.fat>=b[1]&&c.fat<b[2]);const rec=l.reduce((a,c)=>a+c.rec,0),cus=l.reduce((a,c)=>a+c.cus,0);return {n:b[0],q:l.length,rec,cus,mg:rec-cus};});
-  const T={q:set.length,rec:g.reduce((a,x)=>a+x.rec,0),cus:g.reduce((a,x)=>a+x.cus,0)};T.mg=T.rec-T.cus;
-  const pos=g.filter(x=>x.mg>0).reduce((a,x)=>a+x.mg,0);
-  $('kpis').innerHTML=[[f0(T.q),'clientes'],['R$ '+f0(T.rec)+' mil','receita anual'],['R$ '+f0(T.mg)+' mil','margem de contribuição'],[f1(T.mg/T.rec*100)+'%','margem sobre receita']].map(k=>'<div class="kpi"><b>'+k[0]+'</b><span>'+k[1]+'</span></div>').join('');
-  const top=g.slice(-2),tq=top.reduce((a,x)=>a+x.q,0),tm=top.reduce((a,x)=>a+x.mg,0),worst=g.reduce((a,x)=>x.mg/x.q<a.mg/a.q?x:a);
-  $('find').textContent='As duas faixas de maior faturamento têm '+f1(tq/T.q*100)+'% dos clientes e geram '+f1(tm/T.mg*100)+'% da margem. '+(worst.mg<0?'A faixa "'+worst.n+'" dá prejuízo: o custo de servir supera a receita em R$ '+f1(-worst.mg/worst.q)+' mil por cliente ao ano.':'A faixa "'+worst.n+'" tem a menor margem por cliente: R$ '+f1(worst.mg/worst.q)+' mil por ano.');
-  const mx=Math.max(...g.map(x=>Math.max(x.q/T.q,Math.max(0,x.mg)/T.mg)));
-  $('dual').innerHTML=g.map(x=>'<div class="r"><span>'+x.n+'</span><span class="dual"><span class="tr"><i style="width:'+(x.q/T.q/mx*100)+'%;background:var(--line)"></i></span><span class="tr"><i style="width:'+(Math.max(0,x.mg)/T.mg/mx*100)+'%;background:var(--pos)"></i></span></span><b>'+f1(x.q/T.q*100)+'% · <span class="p">'+f1(x.mg/T.mg*100)+'%</span></b></div>').join('');
-  const mm=Math.max(...g.map(x=>Math.abs(x.mg/(x.q||1))));
-  $('mpc').innerHTML=g.map(x=>{const v=x.q?x.mg/x.q:0;return '<div class="r"><span>'+x.n+'</span><span class="tr"><i style="width:'+(Math.abs(v)/mm*100)+'%;background:'+(v>=0?'var(--pos)':'var(--neg)')+'"></i></span><b class="'+(v>=0?'p':'n')+'">'+f1(v)+'</b></div>';}).join('');
-  const row=(n,x)=>'<tr><td>'+n+'</td><td>'+f0(x.q)+'</td><td>'+f1(x.q/T.q*100)+'%</td><td>'+f0(x.rec)+'</td><td>'+f0(x.cus)+'</td><td class="'+(x.mg>=0?'p':'n')+'">'+f0(x.mg)+'</td><td>'+(x.rec?f1(x.mg/x.rec*100):'—')+'%</td><td>'+(x.q?f1(x.mg/x.q):'—')+'</td></tr>';
-  $('tb').innerHTML='<thead><tr><th>Faixa</th><th>Clientes</th><th>% clientes</th><th>Receita</th><th>Custo de servir</th><th>Margem</th><th>Margem %</th><th>Margem/cliente</th></tr></thead><tbody>'+g.map(x=>row(x.n,x)).join('')+'</tbody><tfoot>'+row('Total',T)+'</tfoot>';
+  const D=sim(+$('mes').value);
+  const T={n:'Total',N:D.reduce((a,s)=>a+s.N,0)};
+  T.b=BANDS.map((_,i)=>({n:D.reduce((a,s)=>a+s.b[i].n,0),sum:D.reduce((a,s)=>a+s.b[i].sum,0)}));
+  T.mean=D.reduce((a,s)=>a+s.mean*s.N,0)/T.N;T.cost=D.reduce((a,s)=>a+s.cost*s.N,0)/T.N;T.above=D.reduce((a,s)=>a+s.above*s.N,0)/T.N;
+  const ALL=D.concat([T]);
+  const K=[['ROB médio (6m)',s=>fr(s.mean)],['Custo de servir',s=>fr(-s.cost)],['Lucro bruto',s=>fr(s.mean-s.cost)],['Índice de eficiência',s=>fp(s.cost/s.mean)],['% clientes acima do custo de servir',s=>fp(s.above)],['% clientes abaixo do custo de servir',s=>fp(1-s.above)]];
+  $('kt').innerHTML='<thead><tr><th>Indicador</th>'+ALL.map(s=>'<th>'+s.n+'</th>').join('')+'</tr></thead><tbody>'+K.map(k=>'<tr><td>'+k[0]+'</td>'+ALL.map(s=>'<td>'+k[1](s)+'</td>').join('')+'</tr>').join('')+'</tbody>';
+  const top=ALL.map(s=>s.b.map((x,i)=>[x.n,i]).sort((a,b)=>b[0]-a[0]).slice(0,3).map(z=>z[1]));
+  const M=D[0],bigN=M.b.reduce((a,x)=>a+x.big,0);
+  let h='<thead><tr><th rowspan="2">Faixa de ROB</th>'+ALL.map((s,si)=>'<th colspan="'+(si===0?5:3)+'">'+s.n+'</th>').join('')+'</tr><tr>'+
+    ALL.map((s,si)=>'<th># Clientes</th><th>% Repre</th>'+(si===0?'<th class="new"># Fat. &gt; 4,8 mi</th><th class="new">% Fat. &gt; 4,8 mi</th>':'')+'<th>ROB médio</th>').join('')+'</tr></thead><tbody>';
+  BANDS.forEach((bd,i)=>{h+='<tr><td>'+bd[0]+'</td>'+ALL.map((s,si)=>{const x=s.b[i],v=x.n?x.sum/x.n:0;
+    return '<td>'+f0(x.n)+'</td><td class="'+(top[si].includes(i)?'hl':'')+'">'+fp(x.n/s.N)+'</td>'+(si===0?'<td class="new">'+f0(x.big)+'</td><td class="new">'+(x.n?fp(x.big/x.n):'—')+'</td>':'')+'<td class="'+(v<0?'neg':'')+'">'+(x.n>=1?fr(v):'—')+'</td>';}).join('')+'</tr>';});
+  h+='</tbody><tfoot><tr><td>Total</td>'+ALL.map((s,si)=>'<td>'+f0(s.N)+'</td><td>100,0%</td>'+(si===0?'<td>'+f0(bigN)+'</td><td>'+fp(bigN/s.N)+'</td>':'')+'<td>'+fr(s.mean)+'</td>').join('')+'</tr></tfoot>';
+  $('ft').innerHTML=h;
+  const worst=D.reduce((a,s)=>s.above<a.above?s:a);
+  $('find').textContent='Em Médias empresas, '+fp(bigN/M.N)+' dos clientes faturam acima de R$ 4,8 mi. '+worst.n+' tem a menor parcela de clientes que cobrem o custo de servir: '+fp(worst.above)+'.';
 }
-$('esq').addEventListener('change',draw);$('reg').addEventListener('change',draw);
+$('mes').addEventListener('change',draw);
 draw();
 }
 </script>
