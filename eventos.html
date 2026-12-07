@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Impacto de Eventos</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#061312);--ink:light-dark(#0b2422,#e6f2f0);--navy:light-dark(#0E3B3B,#8FDCCF);--muted:light-dark(#44605b,#a3bdb8);--line:light-dark(#d3e4e1,#1a3533);--soft:light-dark(#f1f7f6,#0b1d1d);--pos:light-dark(#137A72,#2BB3A3);--neg:light-dark(#c4561f,#f08a52);--tot:light-dark(#0E3B3B,#6fb0a8);--mint:#8FDCCF}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:24px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto;display:grid;gap:20px}
+.back{color:var(--pos);font-size:14px}
+h1{font:800 clamp(28px,3.6vw,40px)/1.1 Montserrat,sans-serif;letter-spacing:-.02em;color:var(--navy);margin:6px 0 0}
+.find{font-size:18px;margin:8px 0 0;max-width:75ch}
+.fake{font-size:13px;color:var(--muted);margin:4px 0 0}
+.ctrl{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end}
+label{display:grid;gap:4px;font-size:13px;color:var(--muted)}
+select{font:16px Inter,sans-serif;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-width:11em}
+input[type=range]{width:220px;accent-color:var(--pos);min-height:44px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px}
+.kpi{border-top:3px solid var(--navy);padding-top:8px}
+.kpi b{display:block;font:700 clamp(22px,2.4vw,28px) Montserrat,sans-serif;color:var(--navy);white-space:nowrap}
+.kpi span{font-size:13px;color:var(--muted)}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px}
+.panel{border:1px solid var(--line);border-radius:12px;padding:20px}
+.panel h2{font:700 18px Montserrat,sans-serif;color:var(--navy);margin:0 0 4px}
+.fig{position:relative;height:300px;margin-top:10px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:13px Inter,sans-serif;fill:var(--muted)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+th{font-size:13px;color:var(--muted);font-weight:600}
+tfoot td{font-weight:700;border-top:2px solid var(--navy)}
+.p{color:var(--pos)}.n{color:var(--neg)}
+.rows{display:grid;gap:10px;margin-top:12px}
+.r{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) minmax(0,5em);gap:10px;align-items:center;font-size:14px}
+.tr{position:relative;height:12px;background:var(--soft);border-radius:3px}
+.tr i{position:absolute;left:0;top:0;bottom:0;border-radius:3px}
+.dual{display:grid;gap:3px}
+.r b{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--muted);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.method{font-size:14px;color:var(--muted);display:grid;gap:6px}
+.method p{margin:0}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+@media(max-width:600px){.r{grid-template-columns:minmax(0,7em) minmax(0,1fr) minmax(0,4.5em);font-size:13px}table{font-size:13px}th,td{padding:6px}}
+
+.mat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.mat div{background:var(--soft);border-radius:8px;padding:14px}
+.mat b{display:block;font:700 26px Montserrat,sans-serif}
+.mat span{font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="band"><div class="wrap">
+<div>
+<a class="back" href="./">← Portfólio</a>
+<h1>Impacto de eventos com clientes</h1>
+<p class="find" id="find"></p>
+<p class="fake">12 eventos fictícios de relacionamento com empresas. Cada participação é um cliente em um evento, acompanhado de 3 meses antes a 2 meses depois. Dados gerados no navegador.</p>
+</div>
+<div class="ctrl">
+<label for="ind">Indicador<select id="ind"></select></label>
+<label for="ev">Evento<select id="ev"><option value="">Todos</option></select></label>
+<label for="ac">Acompanhamento<select id="ac"><option value="c">Só completo (6 meses)</option><option value="">Todos disponíveis</option></select></label>
+</div>
+<div class="kpis" id="kpis"></div>
+<div class="two">
+<section class="panel">
+<h2>Evolução relativa ao período antes do evento</h2>
+<p class="fake">Média dos clientes, com a média de M−3 a M−1 igual a 100. M0 é o mês do evento.</p>
+<div class="fig" id="fig" role="img" aria-label="Linha de evolução do indicador de M-3 a M+2"><svg></svg></div>
+</section>
+<section class="panel">
+<h2>Comportamento dos clientes</h2>
+<p class="fake">Média depois (M+1 e M+2) contra média antes (M−3 a M−1). Variação acima de 5% conta como melhora.</p>
+<div class="mat" id="mat"></div>
+<div id="sal" style="margin-top:14px;font-size:15px"></div>
+</section>
+</div>
+<section class="panel">
+<h2>Participações com maior variação</h2>
+<div class="scroll"><table id="tb"></table></div>
+</section>
+<section class="panel method">
+<h2>Regras</h2>
+<p>Um mesmo cliente pode ir a vários eventos; cada participação é avaliada na sua própria janela, de 3 meses antes a 2 meses depois do mês do evento.</p>
+<p>Acompanhamento completo exige os 6 meses de dados. Participações recentes ainda sem M+2 entram só na visão "Todos disponíveis".</p>
+</section>
+</div></div>
+<script>
+{
+let seed=1907;
+const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const nrm=()=>Math.sqrt(-2*Math.log(rnd()||1e-9))*Math.cos(2*Math.PI*rnd());
+const CID=['Campinas','Recife','Curitiba','Goiânia','Belém','Porto Alegre','Salvador','Ribeirão Preto','Joinville','Fortaleza','Uberlândia','Manaus'];
+const IND=[['cap','Captação',0.09],['srv','Receita de serviços',0.05],['cre','Carteira de crédito',0.04],['ren','Rentabilidade',0.06]];
+const EV=CID.map((c,i)=>({id:i,n:'Encontro de Negócios '+c}));
+const P=[];let cid=0;
+EV.forEach(e=>{const n=25+Math.floor(rnd()*45);for(let k=0;k<n;k++){
+  const c=rnd()<0.15&&cid>20?Math.floor(rnd()*cid):cid++,full=rnd()>0.22,v={};
+  IND.forEach(([key,,eff])=>{const base=Math.exp(4+nrm()*0.9),lift=eff+nrm()*0.14;
+    v[key]=[-3,-2,-1,0,1,2].map(m=>(full||m<1)?base*(1+(m>0?lift*(m/2+0.5):0)+nrm()*0.06):null);});
+  P.push({c:'Cliente '+String(c+1).padStart(4,'0'),e:e.id,full,v});}});
+const $=id=>document.getElementById(id);
+const f1=n=>n.toLocaleString('pt-BR',{maximumFractionDigits:1});
+$('ind').innerHTML=IND.map(i=>'<option value="'+i[0]+'">'+i[1]+'</option>').join('');
+$('ev').innerHTML+=EV.map(e=>'<option value="'+e.id+'">'+e.n+'</option>').join('');
+const mean=a=>{const x=a.filter(z=>z!==null);return x.length?x.reduce((p,q)=>p+q,0)/x.length:null;};
+let curve=[];
+function drawFig(){
+  const s=$('fig').querySelector('svg'),W=s.clientWidth,H=s.clientHeight,m={l:44,r:56,t:20,b:34};
+  if(!curve.length){s.innerHTML='';return;}
+  const vals=curve.filter(v=>v!==null),lo=Math.min(90,...vals)-2,hi=Math.max(...vals)+4;
+  const x=i=>m.l+i*(W-m.l-m.r)/5,y=v=>m.t+(hi-v)/(hi-lo)*(H-m.t-m.b);
+  let o='<rect x="'+x(3)+'" y="'+m.t+'" width="'+(x(5)-x(3))+'" height="'+(H-m.t-m.b)+'" fill="var(--mint)" opacity=".18"/>';
+  [100,Math.round(hi/5)*5].forEach(t=>{o+='<line x1="'+m.l+'" x2="'+(W-m.r)+'" y1="'+y(t)+'" y2="'+y(t)+'" stroke="var(--line)"/><text x="'+(m.l-6)+'" y="'+(y(t)+4)+'" text-anchor="end">'+t+'</text>';});
+  o+='<line x1="'+x(3)+'" x2="'+x(3)+'" y1="'+m.t+'" y2="'+(H-m.b)+'" stroke="var(--muted)" stroke-dasharray="4 4"/><text x="'+(x(3)+6)+'" y="'+(m.t+12)+'">evento</text>';
+  o+='<path d="'+curve.map((v,i)=>(i?'L':'M')+x(i)+' '+y(v)).join(' ')+'" stroke="var(--pos)" stroke-width="3" fill="none"/>';
+  curve.forEach((v,i)=>{o+='<circle cx="'+x(i)+'" cy="'+y(v)+'" r="5" fill="var(--pos)"/><text x="'+x(i)+'" y="'+(H-12)+'" text-anchor="middle">M'+(i<3?'−'+(3-i):i===3?'0':'+'+(i-3))+'</text>';});
+  o+='<text x="'+(x(5)+8)+'" y="'+(y(curve[5])+5)+'" style="fill:var(--navy);font-weight:600">'+f1(curve[5])+'</text>';
+  s.innerHTML=o;
+}
+function draw(){
+  const k=$('ind').value,ev=$('ev').value,ac=$('ac').value,nm=IND.find(i=>i[0]===k)[1];
+  const L=P.filter(p=>(ev===''||p.e===+ev)&&(!ac||p.full));
+  const rows=L.map(p=>{const a=mean(p.v[k].slice(0,3)),d=mean(p.v[k].slice(4));return {p,a,d,dl:d===null?null:d/a-1};}).filter(r=>r.dl!==null);
+  const A=rows.reduce((s,r)=>s+r.a,0)/rows.length;
+  curve=[0,1,2,3,4,5].map(i=>{const x=L.map(p=>p.v[k][i]).filter(z=>z!==null);return x.length?x.reduce((a,b)=>a+b,0)/x.length/A*100:null;});
+  if(curve.some(v=>v===null))curve=curve.map(v=>v===null?100:v);
+  const up=rows.filter(r=>r.dl>0.05).length,dn=rows.filter(r=>r.dl<-0.05).length,st=rows.length-up-dn,pc=n=>rows.length?n/rows.length*100:0;
+  const evs=new Set(L.map(p=>p.e)).size,cls=new Set(L.map(p=>p.c)).size;
+  $('kpis').innerHTML=[[evs,'eventos'],[cls,'clientes'],[L.length,'participações'],[f1(P.filter(p=>(ev===''||p.e===+ev)&&p.full).length/P.filter(p=>ev===''||p.e===+ev).length*100)+'%','com acompanhamento completo']].map(x=>'<div class="kpi"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('');
+  $('find').textContent=nm+' ficou em '+f1(curve[5])+' dois meses depois do evento (antes = 100). '+f1(pc(up))+'% das participações melhoraram e '+f1(pc(dn))+'% pioraram.';
+  $('mat').innerHTML='<div><b class="p">'+f1(pc(up))+'%</b><span>melhoraram ('+up+')</span></div><div><b>'+f1(pc(st))+'%</b><span>estáveis ('+st+')</span></div><div><b class="n">'+f1(pc(dn))+'%</b><span>pioraram ('+dn+')</span></div>';
+  const sal=pc(up)-pc(dn);
+  $('sal').innerHTML='Saldo: <b class="'+(sal>=0?'p':'n')+'">'+(sal>=0?'+':'')+f1(sal)+' p.p.</b> (melhoraram − pioraram)';
+  drawFig();
+  const tp=rows.slice().sort((a,b)=>Math.abs(b.dl)-Math.abs(a.dl)).slice(0,10);
+  $('tb').innerHTML='<thead><tr><th>Cliente</th><th>Evento</th><th>Média antes</th><th>Média depois</th><th>Variação</th></tr></thead><tbody>'+tp.map(r=>'<tr><td>'+r.p.c+'</td><td style="text-align:left">'+EV[r.p.e].n+'</td><td>'+f1(r.a)+'</td><td>'+f1(r.d)+'</td><td class="'+(r.dl>=0?'p':'n')+'">'+(r.dl>=0?'+':'')+f1(r.dl*100)+'%</td></tr>').join('')+'</tbody>';
+}
+['ind','ev','ac'].forEach(i=>$(i).addEventListener('change',draw));
+const ro=new ResizeObserver(drawFig);ro.observe($('fig'));
+draw();
+}
+</script>
+</body>
+</html>

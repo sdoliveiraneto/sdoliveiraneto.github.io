@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rentabilidade por Faixa</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#061312);--ink:light-dark(#0b2422,#e6f2f0);--navy:light-dark(#0E3B3B,#8FDCCF);--muted:light-dark(#44605b,#a3bdb8);--line:light-dark(#d3e4e1,#1a3533);--soft:light-dark(#f1f7f6,#0b1d1d);--pos:light-dark(#137A72,#2BB3A3);--neg:light-dark(#c4561f,#f08a52);--tot:light-dark(#0E3B3B,#6fb0a8);--mint:#8FDCCF}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:24px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto;display:grid;gap:20px}
+.back{color:var(--pos);font-size:14px}
+h1{font:800 clamp(28px,3.6vw,40px)/1.1 Montserrat,sans-serif;letter-spacing:-.02em;color:var(--navy);margin:6px 0 0}
+.find{font-size:18px;margin:8px 0 0;max-width:75ch}
+.fake{font-size:13px;color:var(--muted);margin:4px 0 0}
+.ctrl{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end}
+label{display:grid;gap:4px;font-size:13px;color:var(--muted)}
+select{font:16px Inter,sans-serif;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-width:11em}
+input[type=range]{width:220px;accent-color:var(--pos);min-height:44px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px}
+.kpi{border-top:3px solid var(--navy);padding-top:8px}
+.kpi b{display:block;font:700 clamp(22px,2.4vw,28px) Montserrat,sans-serif;color:var(--navy);white-space:nowrap}
+.kpi span{font-size:13px;color:var(--muted)}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px}
+.panel{border:1px solid var(--line);border-radius:12px;padding:20px}
+.panel h2{font:700 18px Montserrat,sans-serif;color:var(--navy);margin:0 0 4px}
+.fig{position:relative;height:300px;margin-top:10px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:13px Inter,sans-serif;fill:var(--muted)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+th{font-size:13px;color:var(--muted);font-weight:600}
+tfoot td{font-weight:700;border-top:2px solid var(--navy)}
+.p{color:var(--pos)}.n{color:var(--neg)}
+.rows{display:grid;gap:10px;margin-top:12px}
+.r{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) minmax(0,5em);gap:10px;align-items:center;font-size:14px}
+.tr{position:relative;height:12px;background:var(--soft);border-radius:3px}
+.tr i{position:absolute;left:0;top:0;bottom:0;border-radius:3px}
+.dual{display:grid;gap:3px}
+.r b{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--muted);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.method{font-size:14px;color:var(--muted);display:grid;gap:6px}
+.method p{margin:0}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+@media(max-width:600px){.r{grid-template-columns:minmax(0,7em) minmax(0,1fr) minmax(0,4.5em);font-size:13px}table{font-size:13px}th,td{padding:6px}}
+
+</style>
+</head>
+<body>
+<div class="band"><div class="wrap">
+<div>
+<a class="back" href="./">← Portfólio</a>
+<h1>Rentabilidade por faixa de faturamento</h1>
+<p class="find" id="find"></p>
+<p class="fake">Carteira fictícia de 3.000 empresas clientes de um banco fictício, 12 meses, R$ mil. Dados gerados no navegador, sem relação com nenhuma instituição real.</p>
+</div>
+<div class="ctrl">
+<label for="esq">Faixas<select id="esq"><option value="porte">Por porte (limites legais públicos)</option><option value="quintil">Por quintis da carteira</option></select></label>
+<label for="reg">Região<select id="reg"><option value="">Todas</option></select></label>
+</div>
+<div class="kpis" id="kpis"></div>
+<div class="two">
+<section class="panel">
+<h2>Quem são os clientes e quem gera a margem</h2>
+<p class="fake">Participação de cada faixa no número de clientes e na margem de contribuição.</p>
+<div class="rows" id="dual"></div>
+<div class="legend"><span><i style="background:var(--line)"></i>% dos clientes</span><span><i style="background:var(--pos)"></i>% da margem</span></div>
+</section>
+<section class="panel">
+<h2>Margem por cliente</h2>
+<p class="fake">Receita menos custo de servir, média por cliente em R$ mil por ano.</p>
+<div class="rows" id="mpc"></div>
+</section>
+</div>
+<section class="panel">
+<h2>Detalhe por faixa</h2>
+<div class="scroll"><table id="tb"></table></div>
+</section>
+<section class="panel method">
+<h2>Como ler</h2>
+<p>Receita é o que o cliente gera para o banco no ano (juros, tarifas e serviços). Custo de servir reúne atendimento, operação e risco. Margem de contribuição = receita − custo de servir.</p>
+<p>Na visão por porte, as faixas seguem limites públicos de faturamento. Na visão por quintis, cada faixa tem 20% dos clientes, o que deixa a concentração mais evidente.</p>
+</section>
+</div></div>
+<script>
+{
+let seed=4242;
+const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const nrm=()=>Math.sqrt(-2*Math.log(rnd()||1e-9))*Math.cos(2*Math.PI*rnd());
+const REG=['Sul','Sudeste','Centro-Oeste','Nordeste','Norte'];
+const cli=[];
+for(let i=0;i<3000;i++){
+  const fat=Math.exp(14.6+nrm()*1.7);
+  const rec=(fat*0.0035*(0.5+rnd())+1800+rnd()*2500)/1000;
+  const cus=(3200+rnd()*1800+fat*0.0007*(0.6+rnd()*0.8))/1000;
+  cli.push({fat,rec,cus,reg:REG[Math.floor(rnd()*5)]});
+}
+const PORTE=[['Até R$ 360 mil',0,360e3],['R$ 360 mil a 4,8 mi',360e3,4.8e6],['R$ 4,8 a 30 mi',4.8e6,30e6],['R$ 30 a 300 mi',30e6,300e6],['Acima de R$ 300 mi',300e6,Infinity]];
+const $=id=>document.getElementById(id);
+const f0=n=>Math.round(n).toLocaleString('pt-BR');
+const f1=n=>n.toLocaleString('pt-BR',{maximumFractionDigits:1});
+const fm=v=>v>=1e6?f1(v/1e6)+' mi':f0(v/1e3)+' mil';
+$('reg').innerHTML+=REG.map(r=>'<option>'+r+'</option>').join('');
+function bands(set){
+  if($('esq').value==='porte')return PORTE;
+  const s=set.map(c=>c.fat).sort((a,b)=>a-b),q=k=>s[Math.floor(s.length*k)];
+  const cut=[0,q(.2),q(.4),q(.6),q(.8),Infinity];
+  return [0,1,2,3,4].map(i=>[(i+1)+'º quintil ('+(i<4?'até R$ '+fm(cut[i+1]):'acima de R$ '+fm(cut[4]))+')',cut[i],cut[i+1]]);
+}
+function draw(){
+  const rg=$('reg').value,set=cli.filter(c=>!rg||c.reg===rg),B=bands(set);
+  const g=B.map(b=>{const l=set.filter(c=>c.fat>=b[1]&&c.fat<b[2]);const rec=l.reduce((a,c)=>a+c.rec,0),cus=l.reduce((a,c)=>a+c.cus,0);return {n:b[0],q:l.length,rec,cus,mg:rec-cus};});
+  const T={q:set.length,rec:g.reduce((a,x)=>a+x.rec,0),cus:g.reduce((a,x)=>a+x.cus,0)};T.mg=T.rec-T.cus;
+  const pos=g.filter(x=>x.mg>0).reduce((a,x)=>a+x.mg,0);
+  $('kpis').innerHTML=[[f0(T.q),'clientes'],['R$ '+f0(T.rec)+' mil','receita anual'],['R$ '+f0(T.mg)+' mil','margem de contribuição'],[f1(T.mg/T.rec*100)+'%','margem sobre receita']].map(k=>'<div class="kpi"><b>'+k[0]+'</b><span>'+k[1]+'</span></div>').join('');
+  const top=g.slice(-2),tq=top.reduce((a,x)=>a+x.q,0),tm=top.reduce((a,x)=>a+x.mg,0),worst=g.reduce((a,x)=>x.mg/x.q<a.mg/a.q?x:a);
+  $('find').textContent='As duas faixas de maior faturamento têm '+f1(tq/T.q*100)+'% dos clientes e geram '+f1(tm/T.mg*100)+'% da margem. '+(worst.mg<0?'A faixa "'+worst.n+'" dá prejuízo: o custo de servir supera a receita em R$ '+f1(-worst.mg/worst.q)+' mil por cliente ao ano.':'A faixa "'+worst.n+'" tem a menor margem por cliente: R$ '+f1(worst.mg/worst.q)+' mil por ano.');
+  const mx=Math.max(...g.map(x=>Math.max(x.q/T.q,Math.max(0,x.mg)/T.mg)));
+  $('dual').innerHTML=g.map(x=>'<div class="r"><span>'+x.n+'</span><span class="dual"><span class="tr"><i style="width:'+(x.q/T.q/mx*100)+'%;background:var(--line)"></i></span><span class="tr"><i style="width:'+(Math.max(0,x.mg)/T.mg/mx*100)+'%;background:var(--pos)"></i></span></span><b>'+f1(x.q/T.q*100)+'% · <span class="p">'+f1(x.mg/T.mg*100)+'%</span></b></div>').join('');
+  const mm=Math.max(...g.map(x=>Math.abs(x.mg/(x.q||1))));
+  $('mpc').innerHTML=g.map(x=>{const v=x.q?x.mg/x.q:0;return '<div class="r"><span>'+x.n+'</span><span class="tr"><i style="width:'+(Math.abs(v)/mm*100)+'%;background:'+(v>=0?'var(--pos)':'var(--neg)')+'"></i></span><b class="'+(v>=0?'p':'n')+'">'+f1(v)+'</b></div>';}).join('');
+  const row=(n,x)=>'<tr><td>'+n+'</td><td>'+f0(x.q)+'</td><td>'+f1(x.q/T.q*100)+'%</td><td>'+f0(x.rec)+'</td><td>'+f0(x.cus)+'</td><td class="'+(x.mg>=0?'p':'n')+'">'+f0(x.mg)+'</td><td>'+(x.rec?f1(x.mg/x.rec*100):'—')+'%</td><td>'+(x.q?f1(x.mg/x.q):'—')+'</td></tr>';
+  $('tb').innerHTML='<thead><tr><th>Faixa</th><th>Clientes</th><th>% clientes</th><th>Receita</th><th>Custo de servir</th><th>Margem</th><th>Margem %</th><th>Margem/cliente</th></tr></thead><tbody>'+g.map(x=>row(x.n,x)).join('')+'</tbody><tfoot>'+row('Total',T)+'</tfoot>';
+}
+$('esq').addEventListener('change',draw);$('reg').addEventListener('change',draw);
+draw();
+}
+</script>
+</body>
+</html>
