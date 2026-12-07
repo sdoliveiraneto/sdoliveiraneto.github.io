@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Análise PVM</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#061312);--ink:light-dark(#0b2422,#e6f2f0);--navy:light-dark(#0E3B3B,#8FDCCF);--muted:light-dark(#44605b,#a3bdb8);--line:light-dark(#d3e4e1,#1a3533);--soft:light-dark(#f1f7f6,#0b1d1d);--pos:light-dark(#137A72,#2BB3A3);--neg:light-dark(#c4561f,#f08a52);--tot:light-dark(#0E3B3B,#6fb0a8)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:24px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto;display:grid;gap:20px}
+.back{color:var(--pos);font-size:14px}
+h1{font:800 clamp(28px,3.6vw,40px)/1.1 Montserrat,sans-serif;letter-spacing:-.02em;color:var(--navy);margin:6px 0 0}
+.find{font-size:18px;margin:8px 0 0;max-width:75ch}
+.fake{font-size:13px;color:var(--muted);margin:4px 0 0}
+.ctrl{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end}
+label{display:grid;gap:4px;font-size:13px;color:var(--muted)}
+select{font:16px Inter,sans-serif;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-width:12em}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px}
+.kpi{border-top:3px solid var(--navy);padding-top:8px}
+.kpi b{display:block;font:700 clamp(22px,2.4vw,28px) Montserrat,sans-serif;color:var(--navy);white-space:nowrap}
+.kpi span{font-size:13px;color:var(--muted)}
+.panel{border:1px solid var(--line);border-radius:12px;padding:20px}
+.panel h2{font:700 18px Montserrat,sans-serif;color:var(--navy);margin:0 0 4px}
+.wfr{display:grid;gap:8px;margin-top:14px}
+.wfc{display:none;grid-template-columns:repeat(9,minmax(0,1fr));gap:10px;margin-top:36px}
+.col{display:grid;grid-template-rows:260px auto;gap:8px;text-align:center;font-size:13px;color:var(--muted)}
+.ct{position:relative;border-bottom:1px solid var(--line)}
+.ct i{position:absolute;left:6%;right:6%;border-radius:3px 3px 0 0}
+.ct b{position:absolute;left:-10px;right:-10px;font-size:14px;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(min-width:760px){.wfc{display:grid}.wfr{display:none}}
+.st{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) minmax(0,6.5em);gap:10px;align-items:center;font-size:14px}
+.tr{position:relative;height:22px;background:var(--soft);border-radius:3px}
+.tr i{position:absolute;top:0;bottom:0;border-radius:3px}
+.st b{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+th{font-size:13px;color:var(--muted);font-weight:600}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--soft)}
+tfoot td{font-weight:700;border-top:2px solid var(--navy)}
+.p{color:var(--pos)}.n{color:var(--neg)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--muted);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.method{font-size:14px;color:var(--muted);display:grid;gap:6px}
+.method p{margin:0}
+@media(max-width:600px){.st{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) minmax(0,5.5em);font-size:13px}table{font-size:13px}th,td{padding:6px 6px}}
+</style>
+</head>
+<body>
+<div class="band"><div class="wrap">
+<div>
+<a class="back" href="./">← Portfólio</a>
+<h1>Análise PVM: preço, volume e mix</h1>
+<p class="find" id="find"></p>
+<p class="fake">Empresa fictícia de embalagens. Dados gerados no navegador, sem relação com nenhuma empresa real. Ano atual x ano anterior, R$ mil.</p>
+</div>
+<div class="ctrl">
+<label for="reg">Região<select id="reg"></select></label>
+<label for="fam">Família<select id="fam"></select></label>
+</div>
+<div class="kpis" id="kpis"></div>
+<section class="panel">
+<h2>Da receita do ano anterior à do ano atual</h2>
+<div class="wf" id="wf"></div>
+<div class="legend"><span><i style="background:var(--tot)"></i>Receita</span><span><i style="background:var(--pos)"></i>Aumenta</span><span><i style="background:var(--neg)"></i>Reduz</span></div>
+</section>
+<section class="panel">
+<h2>Detalhe por família</h2>
+<p class="fake">Clique numa linha para filtrar a família. Preço médio só aparece com pelo menos 1 tonelada, para evitar distorção por volume quase zero.</p>
+<div class="scroll"><table id="tb"></table></div>
+</section>
+<section class="panel method">
+<h2>Como o cálculo funciona</h2>
+<p>A decomposição é feita por cliente e SKU. Pares vendidos nos dois anos geram os efeitos de preço, volume e mix. Pares que só existem num ano viram novas vendas ou perda de vendas; clientes que só existem num ano viram novos clientes ou clientes perdidos.</p>
+<p>Preço = Σ (preço atual − preço anterior) × volume atual. Volume = (volume atual − anterior) × preço médio anterior. Mix = o restante da diferença, causado pela troca entre produtos de preços diferentes. A soma das barras fecha exatamente com a receita do ano atual.</p>
+</section>
+</div></div>
+<script>
+{
+let seed=20251;
+const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const nrm=()=>Math.sqrt(-2*Math.log(rnd()||1e-9))*Math.cos(2*Math.PI*rnd());
+const FAM=['Filme stretch','Sacos valvulados','Caixas de papelão','Bobinas técnicas','Etiquetas','Fitas adesivas','Bandejas','Potes','Tampas','Sacolas'];
+const REG=['Sul','Sudeste','Centro-Oeste','Nordeste','Norte'];
+const famPrice=FAM.map(()=>8000+rnd()*22000);
+const famTrend=FAM.map(()=>0.03+nrm()*0.06);
+const skus=[];
+FAM.forEach((f,i)=>{for(let k=0;k<6;k++)skus.push({f:i,p:famPrice[i]*(0.7+rnd()*0.6)});});
+const rows=[];
+for(let c=0;c<110;c++){
+  const reg=REG[Math.floor(rnd()*5)],kind=c<9?'lostCli':c<20?'newCli':'cont',n=3+Math.floor(rnd()*6),used=new Set();
+  for(let j=0;j<n;j++){
+    const s=Math.floor(rnd()*skus.length);if(used.has(s))continue;used.add(s);
+    const sk=skus[s],v0=1+rnd()*rnd()*45,p0=sk.p*(0.95+rnd()*0.1);
+    const r={c,reg,f:sk.f,v0,p0,v1:Math.max(0.1,v0*(1.02+nrm()*0.25)),p1:p0*(1+famTrend[sk.f]+nrm()*0.03),t:kind};
+    if(kind==='cont'){const u=rnd();r.t=u<0.09?'lostSale':u<0.18?'newSale':'cont';}
+    if(r.t==='lostCli'||r.t==='lostSale')r.v1=0;
+    if(r.t==='newCli'||r.t==='newSale')r.v0=0;
+    rows.push(r);
+  }
+}
+const calc=rs=>{
+  const o={r0:0,r1:0,v0:0,v1:0,newSale:0,lostSale:0,newCli:0,lostCli:0,c0:new Set(),c1:new Set()};
+  let V0=0,V1=0,A=0,B=0,C=0;
+  rs.forEach(r=>{
+    const a=r.v0*r.p0/1000,b=r.v1*r.p1/1000;
+    o.r0+=a;o.r1+=b;o.v0+=r.v0;o.v1+=r.v1;
+    if(r.v0)o.c0.add(r.c);if(r.v1)o.c1.add(r.c);
+    if(r.t==='cont'){V0+=r.v0;V1+=r.v1;A+=a;B+=r.v1*r.p0/1000;C+=b;}
+    else if(r.t==='newSale')o.newSale+=b;else if(r.t==='lostSale')o.lostSale-=a;
+    else if(r.t==='newCli')o.newCli+=b;else o.lostCli-=a;
+  });
+  const pa=V0?A/V0:0;o.price=C-B;o.volume=(V1-V0)*pa;o.mix=B-V1*pa;return o;
+};
+const f0=n=>Math.round(n).toLocaleString('pt-BR');
+const sg=n=>(n>=0?'+':'−')+f0(Math.abs(n));
+const pc=(a,b)=>b?((a/b-1)*100).toLocaleString('pt-BR',{maximumFractionDigits:1,signDisplay:'always'})+'%':'—';
+const cls=n=>n>=0?'p':'n';
+const $=id=>document.getElementById(id);
+$('reg').innerHTML='<option value="">Todas</option>'+REG.map(r=>'<option>'+r+'</option>').join('');
+$('fam').innerHTML='<option value="">Todas</option>'+FAM.map((f,i)=>'<option value="'+i+'">'+f+'</option>').join('');
+function draw(){
+  const rg=$('reg').value,fm=$('fam').value;
+  const rs=rows.filter(r=>(!rg||r.reg===rg)&&(fm===''||r.f===+fm));
+  const o=calc(rs);
+  const eff=[['preço',o.price],['volume',o.volume],['mix',o.mix],['novas vendas',o.newSale],['perda de vendas',o.lostSale],['novos clientes',o.newCli],['clientes perdidos',o.lostCli]];
+  const up=eff.reduce((a,b)=>b[1]>a[1]?b:a),dn=eff.reduce((a,b)=>b[1]<a[1]?b:a);
+  $('find').textContent='Receita '+pc(o.r1,o.r0)+' no período. O maior ganho veio de '+up[0]+' (R$ '+sg(up[1])+' mil); a maior perda, de '+dn[0]+' (R$ '+sg(dn[1])+' mil).';
+  const pm0=o.v0>=1?o.r0*1000/o.v0:0,pm1=o.v1>=1?o.r1*1000/o.v1:0;
+  $('kpis').innerHTML=[
+    ['R$ '+f0(o.r1)+' mil','receita atual, '+pc(o.r1,o.r0)],
+    [f0(o.v1)+' t','volume, '+pc(o.v1,o.v0)],
+    [pm1?'R$ '+f0(pm1)+'/t':'—','preço médio, '+pc(pm1,pm0)],
+    [o.c1.size+' clientes','ativos, antes '+o.c0.size]
+  ].map(k=>'<div class="kpi"><b>'+k[0]+'</b><span>'+k[1]+'</span></div>').join('');
+  const steps=[['Receita ano anterior',o.r0,1],['Preço',o.price],['Volume',o.volume],['Mix',o.mix],['Novas vendas',o.newSale],['Perda de vendas',o.lostSale],['Novos clientes',o.newCli],['Clientes perdidos',o.lostCli],['Receita ano atual',o.r1,1]];
+  let cum=0,mx=0;steps.forEach(s=>{if(s[2])mx=Math.max(mx,s[1]);else{cum+=s[1];}});
+  cum=o.r0;steps.forEach(s=>{if(!s[2]){cum+=s[1];mx=Math.max(mx,cum,cum-s[1]);}});
+  cum=0;
+  const bars=steps.map(s=>{
+    let l,w,c,v;
+    if(s[2]){l=0;w=s[1]/mx*100;c='var(--tot)';cum=s[1];v=f0(s[1]);}
+    else{const a=cum,b=cum+s[1];l=Math.min(a,b)/mx*100;w=Math.max(Math.abs(s[1])/mx*100,0.4);c=s[1]>=0?'var(--pos)':'var(--neg)';cum=b;v=sg(s[1]);}
+    return {n:s[0],l,w,c,v,k:s[2]?'':cls(s[1])};
+  });
+  $('wf').innerHTML='<div class="wfc">'+bars.map(b=>'<div class="col"><div class="ct"><i style="bottom:'+b.l+'%;height:'+b.w+'%;background:'+b.c+'"></i><b class="'+b.k+'" style="bottom:calc('+(b.l+b.w)+'% + 4px)">'+b.v+'</b></div><span>'+b.n+'</span></div>').join('')+'</div>'+
+    '<div class="wfr">'+bars.map(b=>'<div class="st"><span>'+b.n+'</span><span class="tr"><i style="left:'+b.l+'%;width:'+b.w+'%;background:'+b.c+'"></i></span><b class="'+b.k+'">'+b.v+'</b></div>').join('')+'</div>';
+  const byF=FAM.map((f,i)=>[i,calc(rows.filter(r=>(!rg||r.reg===rg)&&r.f===i))]).filter(x=>x[1].r0||x[1].r1).sort((a,b)=>b[1].r1-a[1].r1);
+  const net=x=>x.newSale+x.lostSale+x.newCli+x.lostCli;
+  const tr=(name,x,i)=>'<tr'+(i===undefined?'':' data-i="'+i+'"')+'><td>'+name+'</td><td>'+f0(x.r0)+'</td><td>'+f0(x.r1)+'</td><td class="'+cls(x.r1-x.r0)+'">'+pc(x.r1,x.r0)+'</td><td class="'+cls(x.price)+'">'+sg(x.price)+'</td><td class="'+cls(x.volume)+'">'+sg(x.volume)+'</td><td class="'+cls(x.mix)+'">'+sg(x.mix)+'</td><td class="'+cls(net(x))+'">'+sg(net(x))+'</td><td>'+(x.v1>=1?f0(x.r1*1000/x.v1):'—')+'</td></tr>';
+  $('tb').innerHTML='<thead><tr><th>Família</th><th>Ano ant.</th><th>Atual</th><th>Var.</th><th>Preço</th><th>Volume</th><th>Mix</th><th>Clientes e vendas</th><th>R$/t atual</th></tr></thead><tbody>'+byF.map(x=>tr(FAM[x[0]],x[1],x[0])).join('')+'</tbody><tfoot>'+tr('Total',calc(rows.filter(r=>!rg||r.reg===rg)))+'</tfoot>';
+}
+$('reg').addEventListener('change',draw);
+$('fam').addEventListener('change',draw);
+$('tb').addEventListener('click',e=>{const t=e.target.closest('tr[data-i]');if(!t)return;$('fam').value=$('fam').value===t.dataset.i?'':t.dataset.i;draw();});
+draw();
+}
+</script>
+</body>
+</html>

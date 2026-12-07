@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Matriz ABC XYZ</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#061312);--ink:light-dark(#0b2422,#e6f2f0);--navy:light-dark(#0E3B3B,#8FDCCF);--muted:light-dark(#44605b,#a3bdb8);--line:light-dark(#d3e4e1,#1a3533);--soft:light-dark(#f1f7f6,#0b1d1d);--cy:light-dark(#137A72,#2BB3A3);--mint:#8FDCCF}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:24px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto;display:grid;gap:20px}
+.back{color:var(--cy);font-size:14px}
+h1{font:800 clamp(28px,3.6vw,40px)/1.1 Montserrat,sans-serif;letter-spacing:-.02em;color:var(--navy);margin:6px 0 0}
+.find{font-size:18px;margin:8px 0 0;max-width:75ch}
+.fake{font-size:13px;color:var(--muted);margin:4px 0 0}
+.ctrl{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end}
+label{display:grid;gap:4px;font-size:13px;color:var(--muted)}
+select{font:16px Inter,sans-serif;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-width:11em}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{font:600 14px Inter,sans-serif;min-height:44px;padding:0 14px;border:0;background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--navy);color:var(--bg)}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px}
+.panel{border:1px solid var(--line);border-radius:12px;padding:20px}
+.panel h2{font:700 18px Montserrat,sans-serif;color:var(--navy);margin:0 0 4px}
+.mx{display:grid;grid-template-columns:2.2em repeat(3,minmax(0,1fr));gap:6px;margin-top:14px}
+.mx .h{font:700 15px Montserrat,sans-serif;color:var(--navy);display:flex;align-items:center;justify-content:center}
+.cell{border:2px solid transparent;border-radius:8px;padding:10px;text-align:left;font:13px/1.35 Inter,sans-serif;cursor:pointer;min-height:96px;display:grid;align-content:start;gap:2px}
+.cell b{font:700 20px Montserrat,sans-serif}
+.cell[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 2px var(--bg) inset}
+.cell:focus-visible,.seg button:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.fig{position:relative;height:300px;margin-top:10px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:13px Inter,sans-serif;fill:var(--muted)}
+.act{background:var(--soft);border-radius:8px;padding:12px 14px;margin:10px 0 14px}
+.act b{color:var(--navy)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+th:nth-child(-n+3),td:nth-child(-n+3){text-align:left}
+th{font-size:13px;color:var(--muted);font-weight:600}
+.method{font-size:14px;color:var(--muted);display:grid;gap:6px}
+.method p{margin:0}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+@media(max-width:600px){.cell{min-height:84px;padding:8px}.cell b{font-size:17px}table{font-size:13px}th,td{padding:6px}}
+</style>
+</head>
+<body>
+<div class="band"><div class="wrap">
+<div>
+<a class="back" href="./">← Portfólio</a>
+<h1>Matriz ABC XYZ de SKUs</h1>
+<p class="find" id="find"></p>
+<p class="fake">Distribuidora fictícia, 300 SKUs, 12 meses. Dados gerados no navegador, sem relação com nenhuma empresa real.</p>
+</div>
+<div class="ctrl">
+<label for="cd">Centro de distribuição<select id="cd"><option value="">Todos</option><option>CD Campinas</option><option>CD Recife</option><option>CD Curitiba</option></select></label>
+<div><div style="font-size:13px;color:var(--muted);margin-bottom:4px">XYZ por</div>
+<div class="seg" role="group" aria-label="Critério XYZ"><button type="button" data-m="dem" aria-pressed="true">Variabilidade da demanda</button><button type="button" data-m="mar" aria-pressed="false">Margem</button></div></div>
+</div>
+<div class="two">
+<section class="panel">
+<h2>Matriz: participação na receita</h2>
+<p class="fake" id="mxsub"></p>
+<div class="mx" id="mx"></div>
+</section>
+<section class="panel">
+<h2>Curva ABC</h2>
+<p class="fake">Receita acumulada por SKU, do maior para o menor.</p>
+<div class="fig" id="fig" role="img" aria-label="Curva ABC de receita acumulada"><svg></svg></div>
+</section>
+</div>
+<section class="panel">
+<h2 id="selh"></h2>
+<div class="act" id="act"></div>
+<div class="scroll"><table id="tb"></table></div>
+</section>
+<section class="panel method">
+<h2>Critérios</h2>
+<p>ABC pela receita acumulada: A até 80%, B até 95%, C o restante. A classificação é refeita a cada filtro.</p>
+<p>XYZ pela variabilidade da demanda (padrão em suprimentos): coeficiente de variação mensal até 0,5 é X, até 1,0 é Y, acima é Z. Na visão por margem: X a partir de 25%, Y a partir de 10%, Z abaixo de 10%.</p>
+</section>
+</div></div>
+<script>
+{
+let seed=777;
+const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const nrm=()=>Math.sqrt(-2*Math.log(rnd()||1e-9))*Math.cos(2*Math.PI*rnd());
+const CD=['CD Campinas','CD Recife','CD Curitiba'],FAM=['Limpeza','Higiene','Bebidas','Mercearia','Utilidades','Descartáveis','Pet','Papelaria'];
+const items=[];
+for(let i=0;i<300;i++){
+  const base=Math.exp(1.2+nrm()*1.1)*12,cv=[0.2,0.4,0.75,1.4][Math.floor(rnd()*4)]*(0.7+rnd()*0.6),m=[];
+  for(let k=0;k<12;k++){let d=base*(1+cv*nrm());if(cv>1&&rnd()<0.3)d=0;m.push(Math.max(0,d));}
+  const price=5+Math.exp(nrm()*0.8)*20,mean=m.reduce((a,b)=>a+b,0)/12,sd=Math.sqrt(m.reduce((a,b)=>a+(b-mean)**2,0)/12);
+  items.push({sku:'SKU-'+String(i+1).padStart(4,'0'),cd:CD[i%3],fam:FAM[Math.floor(rnd()*8)],rev:m.reduce((a,b)=>a+b,0)*price/1000,cv:mean?sd/mean:9,mar:0.17+nrm()*0.1});
+}
+const ACT={dem:{AX:'Reposição automática e estoque enxuto: demanda alta e estável.',AY:'Estoque de segurança ajustado à sazonalidade.',AZ:'Receita alta com demanda irregular: monitorar semanalmente e negociar prazos.',BX:'Reposição periódica com lote padrão.',BY:'Revisar a previsão todo mês.',BZ:'Estoque mínimo e revisão do mix.',CX:'Lote econômico, pouca atenção gerencial.',CY:'Revisão periódica do sortimento.',CZ:'Candidatos a venda sob encomenda ou descontinuação.'},
+mar:{AX:'Carro-chefe rentável: proteger preço e disponibilidade.',AY:'Receita alta com margem média: revisar custo de aquisição.',AZ:'Receita alta com margem baixa: renegociar preço ou custo.',BX:'Boa margem: espaço para crescer volume.',BY:'Manter, com atenção ao custo.',BZ:'Margem baixa: revisar preço.',CX:'Nicho rentável: manter sortimento.',CY:'Revisão periódica.',CZ:'Pouca receita e pouca margem: candidatos a descontinuar.'}};
+let mode='dem',sel='AX';
+const $=id=>document.getElementById(id);
+const f0=n=>Math.round(n).toLocaleString('pt-BR');
+const f1=n=>n.toLocaleString('pt-BR',{maximumFractionDigits:1});
+function classify(){
+  const cd=$('cd').value,set=items.filter(x=>!cd||x.cd===cd).map(x=>({...x})).sort((a,b)=>b.rev-a.rev);
+  const tot=set.reduce((a,b)=>a+b.rev,0);let acc=0;
+  set.forEach(x=>{acc+=x.rev;const c=acc/tot;x.abc=c<=0.8?'A':c<=0.95?'B':'C';x.cum=c;x.share=x.rev/tot;
+    x.xyz=mode==='dem'?(x.cv<=0.5?'X':x.cv<=1?'Y':'Z'):(x.mar>=0.25?'X':x.mar>=0.10?'Y':'Z');});
+  return {set,tot};
+}
+function drawCurve(set){
+  const s=$('fig').querySelector('svg'),W=s.clientWidth,H=s.clientHeight,m={l:40,r:16,t:16,b:30},n=set.length;
+  const x=i=>m.l+i/(n)*(W-m.l-m.r),y=c=>m.t+(1-c)*(H-m.t-m.b);
+  const nA=set.filter(z=>z.abc==='A').length,nB=set.filter(z=>z.abc==='B').length;
+  let o='<rect x="'+m.l+'" y="'+m.t+'" width="'+(x(nA)-m.l)+'" height="'+(H-m.t-m.b)+'" fill="var(--cy)" opacity=".16"/>';
+  o+='<rect x="'+x(nA)+'" y="'+m.t+'" width="'+(x(nA+nB)-x(nA))+'" height="'+(H-m.t-m.b)+'" fill="var(--cy)" opacity=".08"/>';
+  [0,0.5,0.8,1].forEach(c=>{o+='<line x1="'+m.l+'" x2="'+(W-m.r)+'" y1="'+y(c)+'" y2="'+y(c)+'" stroke="var(--line)"/><text x="'+(m.l-6)+'" y="'+(y(c)+4)+'" text-anchor="end">'+c*100+'%</text>';});
+  o+='<path d="M'+m.l+' '+y(0)+set.map((z,i)=>' L'+x(i+1)+' '+y(z.cum)).join('')+'" stroke="var(--navy)" stroke-width="3" fill="none"/>';
+  const lab=(t,a,b)=>'<text x="'+((x(a)+x(b))/2)+'" y="'+(H-10)+'" text-anchor="middle" style="fill:var(--navy);font-weight:600">'+t+'</text>';
+  o+=lab('A',0,nA)+lab('B',nA,nA+nB)+lab('C',nA+nB,n);
+  o+='<text x="'+(x(nA)+8)+'" y="'+(y(0.8)+18)+'">'+f1(nA/n*100)+'% dos SKUs = 80% da receita</text>';
+  s.innerHTML=o;
+}
+let last;
+function draw(){
+  const {set}=classify();last=set;
+  const g={};['A','B','C'].forEach(a=>['X','Y','Z'].forEach(b=>g[a+b]={n:0,rev:0,share:0,mw:0}));
+  set.forEach(x=>{const k=g[x.abc+x.xyz];k.n++;k.rev+=x.rev;k.share+=x.share;k.mw+=x.mar*x.rev;});
+  const mxS=Math.max(...Object.values(g).map(k=>k.share));
+  let h='<span></span>'+['X','Y','Z'].map(b=>'<span class="h">'+b+'</span>').join('');
+  ['A','B','C'].forEach(a=>{h+='<span class="h">'+a+'</span>';['X','Y','Z'].forEach(b=>{const k=g[a+b],p=Math.round(k.share/mxS*85),dark=p>45;
+    h+='<button type="button" class="cell" data-k="'+a+b+'" aria-pressed="'+(sel===a+b)+'" style="background:color-mix(in srgb,var(--cy) '+p+'%,var(--soft));color:'+(dark?'#fff':'var(--ink)')+'"><span>'+a+b+'</span><b>'+f1(k.share*100)+'%</b><span>'+k.n+' SKUs · margem '+(k.rev?f1(k.mw/k.rev*100):'—')+'%</span></button>';});});
+  $('mx').innerHTML=h;
+  $('mxsub').textContent=mode==='dem'?'Linhas: valor (ABC). Colunas: estabilidade da demanda (XYZ).':'Linhas: valor (ABC). Colunas: faixa de margem (XYZ).';
+  const n=set.length,nA=set.filter(z=>z.abc==='A').length,cz=g.CZ;
+  $('find').textContent=f1(nA/n*100)+'% dos SKUs geram 80% da receita. '+cz.n+' SKUs em CZ somam só '+f1(cz.share*100)+'% e são os primeiros a revisar.';
+  drawCurve(set);
+  const list=set.filter(x=>x.abc+x.xyz===sel);
+  $('selh').textContent='Célula '+sel+': '+list.length+' SKUs';
+  $('act').innerHTML='<b>Ação sugerida:</b> '+ACT[mode][sel];
+  $('tb').innerHTML='<thead><tr><th>SKU</th><th>Família</th><th>CD</th><th>Receita (R$ mil)</th><th>% receita</th><th>'+(mode==='dem'?'CV demanda':'Margem')+'</th></tr></thead><tbody>'+
+    (list.length?list.slice(0,12).map(x=>'<tr><td>'+x.sku+'</td><td>'+x.fam+'</td><td>'+x.cd+'</td><td>'+f0(x.rev)+'</td><td>'+f1(x.share*100)+'%</td><td>'+(mode==='dem'?f1(x.cv):f1(x.mar*100)+'%')+'</td></tr>').join(''):'<tr><td colspan="6">Nenhum SKU nesta célula com o filtro atual.</td></tr>')+'</tbody>'+
+    (list.length>12?'<tfoot><tr><td colspan="6" style="text-align:left;color:var(--muted)">Mostrando os 12 de maior receita de '+list.length+'.</td></tr></tfoot>':'');
+}
+$('cd').addEventListener('change',draw);
+$('mx').addEventListener('click',e=>{const b=e.target.closest('.cell');if(!b)return;sel=b.dataset.k;draw();});
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.m;document.querySelectorAll('.seg button').forEach(z=>z.setAttribute('aria-pressed',z===b));draw();}));
+const ro=new ResizeObserver(()=>{if(last)drawCurve(last);});ro.observe($('fig'));
+draw();
+}
+</script>
+</body>
+</html>

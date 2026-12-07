@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+</head>
+<body>
+<title>Portfólio João Pedro</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Portfólio de João Pedro de Oliveira Neto, Business Intelligence & Analytics: Power BI, Databricks e governança de dados.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: portfólio técnico lido por recrutadores e gestores de dados
+   IDEA o caminho do dado, da fonte ao painel com acesso controlado, como num diagrama de arquitetura
+   PICTURE pipeline grande no topo: fontes, ETL, Databricks, modelo, Power BI, RLS, usuários
+   COLOUR branco, azul-marinho #0E3B3B dominante, ciano #2BB3A3, menta #8FDCCF de apoio
+   TYPE Montserrat 800 (mesma da capa) + Inter
+   LAYOUT laptop: faixa marinho com título à esquerda e pipeline largo abaixo; projetos em 2 colunas. Celular: tudo empilhado, pipeline vertical */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#061312);--ink:light-dark(#0b2422,#e6f2f0);--navy:light-dark(#0E3B3B,#8FDCCF);--muted:light-dark(#44605b,#a3bdb8);--line:light-dark(#d3e4e1,#1a3533);--soft:light-dark(#f1f7f6,#0b1d1d);--cy:light-dark(#137A72,#2BB3A3);--mint:#8FDCCF;--band:light-dark(#0E3B3B,#0a2424)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+a{color:var(--cy)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.hero{background:var(--band);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
+nav{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;margin-bottom:clamp(28px,5vw,56px)}
+nav .me{font-family:Montserrat,sans-serif;font-weight:800;font-size:18px;color:#fff;text-decoration:none}
+nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;list-style:none;margin:0;padding:0}
+nav ul a{color:#cfeae6;text-decoration:none;font-size:15px}
+nav ul a:hover{color:#fff;text-decoration:underline}
+.top{display:grid;gap:24px 48px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:end}
+.hero h1{font-size:clamp(34px,5vw,56px);font-weight:800}
+.hero .role{font-family:Montserrat,sans-serif;font-weight:700;color:var(--mint);font-size:clamp(17px,2vw,21px);margin:14px 0 0}
+.hero .lead{color:#dcefec;font-size:17px;max-width:62ch;margin:16px 0 0}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:16px}
+.facts div{border-top:2px solid var(--mint);padding-top:10px}
+.facts b{display:block;font-family:Montserrat,sans-serif;font-size:clamp(22px,2.6vw,30px);color:#fff}
+.facts span{color:#cfe5e1;font-size:14px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;font-weight:600;text-decoration:none;font-size:15px}
+.btn.p{background:var(--mint);color:#0E3B3B}
+.btn.s{border:1px solid #6fbfb4;color:#fff}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible,nav a:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.pipe{position:relative;height:130px;margin-top:clamp(28px,4vw,48px)}
+.pipe svg{position:absolute;inset:0;width:100%;height:100%}
+.note{font-size:14px;color:#bcdcd6;margin-top:8px}
+.sec-h{display:grid;gap:8px;margin-bottom:28px;max-width:70ch}
+.sec-h h2{font-size:clamp(28px,3.4vw,40px);color:var(--navy)}
+.sec-h p{margin:0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.card{border:1px solid var(--line);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:14px;background:var(--bg)}
+.card h3{font-size:21px;color:var(--navy)}
+.feat{margin-bottom:40px}
+.live{text-decoration:none;color:var(--ink);background:var(--soft);border-color:var(--cy);border-width:2px}
+.live:hover{border-color:var(--navy)}
+.live:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.go{font-weight:600;color:var(--cy);margin-top:auto}
+.sub{font-size:22px;color:var(--navy);margin-bottom:20px}
+.thumb{width:100%;height:auto;background:var(--bg);border-radius:8px;padding:10px;border:1px solid var(--line)}
+nav ul a.talk{background:var(--mint);color:#0E3B3B;padding:8px 14px;border-radius:8px;font-weight:600}
+nav ul{align-items:center}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;color:#0E3B3B;padding:10px 14px;border-radius:6px;z-index:9}
+.skip:focus{left:16px}
+.who{font-size:14px;color:var(--cy);font-weight:600;margin-top:6px}
+.tag{font-size:13px;color:var(--muted)}
+.card p{margin:0}
+.card dl{margin:0;display:grid;gap:8px}
+.card dt{font-weight:600;font-size:14px;color:var(--navy)}
+.card dd{margin:0;color:var(--ink);font-size:15px}
+.stack{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+.stack li{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--navy);border:1px solid var(--line)}
+.fig{position:relative;height:210px;background:var(--soft);border-radius:8px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:13px Inter,sans-serif;fill:var(--muted)}
+.fig .k{fill:var(--navy);font-weight:600}
+.rows{background:var(--soft);border-radius:8px;padding:16px;display:grid;gap:10px}
+.r{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.r .bar{height:14px;background:var(--line);border-radius:3px;position:relative}
+.r .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--cy);border-radius:3px}
+.r .bar u{position:absolute;top:-5px;bottom:-5px;width:3px;background:var(--navy)}
+.r b{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--navy)}
+.tree{background:var(--soft);border-radius:8px;padding:16px;display:grid;gap:8px;font-size:14px}
+.lv{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:12px;padding:8px 12px;border-radius:6px;background:var(--bg);border:1px solid var(--line)}
+.lv b{color:var(--navy)}
+.fake{font-size:13px;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;counter-reset:s}
+.steps div{border-top:3px solid var(--cy);padding-top:14px}
+.steps h3{font-size:18px;color:var(--navy);margin-bottom:8px}
+.steps p{margin:0;color:var(--muted);font-size:15px}
+.ia{margin-top:28px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:20px 24px;display:grid;gap:6px;max-width:900px}
+.ia h3{font-size:18px;color:var(--navy)}
+.ia p{margin:0}
+.alt{background:var(--soft)}
+.xp{display:grid;gap:0;border-left:2px solid var(--line);margin-left:6px}
+.job{position:relative;padding:0 0 28px 28px;display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:8px 32px}
+.job::before{content:"";position:absolute;left:-8px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--cy)}
+.job h3{font-size:18px;color:var(--navy)}
+.job .when{color:var(--muted);font-size:14px;margin-top:4px}
+.job ul{margin:0;padding-left:18px;display:grid;gap:4px}
+.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.skills h3{font-size:16px;color:var(--navy);margin-bottom:10px}
+.contact{background:var(--band);color:#fff}
+.contact h2{font-size:clamp(28px,3.6vw,44px)}
+.contact p{color:#dcefec;max-width:60ch}
+.mail{color:#fff;font-weight:600;overflow-wrap:anywhere}
+footer{font-size:13px;color:#a9cbc5;margin-top:32px}
+@media(max-width:900px){.top{grid-template-columns:1fr}.steps,.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.job{grid-template-columns:1fr}}
+@media(max-width:520px){.steps,.skills{grid-template-columns:1fr}.pipe{height:430px}.r{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) auto}.lv{grid-template-columns:1fr;gap:2px}}
+</style>
+
+<a class="skip" href="#projetos">Pular para o conteúdo</a>
+<header class="band hero">
+<div class="wrap">
+<nav aria-label="Principal">
+<a class="me" href="#inicio">João Pedro</a>
+<ul>
+<li><a href="#projetos">Projetos</a></li>
+<li><a href="#metodo">Como trabalho</a></li>
+<li><a href="#experiencia">Experiência</a></li>
+<li><a href="curriculo.pdf">Currículo</a></li>
+<li><a class="talk" href="#contato">Fale comigo</a></li>
+</ul>
+</nav>
+<div class="top" id="inicio">
+<div>
+<h1>João Pedro de Oliveira Neto</h1>
+<p class="role">Business Intelligence &amp; Analytics</p>
+<p class="lead">Construo os painéis que diretores usam para decidir sobre carteira, rentabilidade e metas. Cuido do caminho inteiro: do primeiro alinhamento às bases e ao ETL, da publicação em cloud com Databricks a quem pode ver cada número.</p>
+<div class="cta">
+<a class="btn p" href="#projetos">Ver projetos</a>
+<a class="btn s" href="https://www.linkedin.com/in/sdoliveiraneto">LinkedIn</a>
+</div>
+</div>
+<div class="facts">
+<div><b>5 anos</b><span>em BI e dados</span></div>
+<div><b>Diretoria</b><span>público principal das entregas atuais</span></div>
+<div><b>Ponta a ponta</b><span>do requisito à governança</span></div>
+</div>
+</div>
+<div class="pipe" id="pipe" role="img" aria-label="Fluxo de trabalho: fontes de dados, ETL, Databricks, modelo semântico, Power BI, controle de acesso e usuários"><svg></svg></div>
+<p class="note">O caminho de um dado nos projetos abaixo, da fonte ao usuário certo.</p>
+</div>
+</header>
+
+<main>
+<section class="band" id="projetos">
+<div class="wrap">
+<div class="sec-h">
+<h2>Projetos</h2>
+<p>Recriações de problemas reais de BI com dados fictícios e layout próprio. Nenhuma informação de empregadores ou clientes aparece aqui.</p>
+</div>
+<div class="grid feat">
+<a class="card live" href="pvm.html">
+<svg class="thumb" viewBox="0 0 360 120" aria-hidden="true"><g fill="var(--cy)"><rect x="56" y="36" width="26" height="8"/><rect x="92" y="30" width="26" height="6"/><rect x="164" y="16" width="26" height="14"/><rect x="236" y="4" width="26" height="16"/></g><g fill="#c4561f"><rect x="128" y="30" width="26" height="4"/><rect x="200" y="16" width="26" height="12"/><rect x="272" y="4" width="26" height="10"/></g><g fill="var(--navy)"><rect x="20" y="44" width="26" height="70"/><rect x="314" y="14" width="26" height="100"/></g><line x1="10" x2="350" y1="114" y2="114" stroke="var(--line)"/></svg>
+<span class="tag">Dashboard interativo</span>
+<h3>Análise PVM: preço, volume e mix</h3>
+<p>Ponte da receita do ano anterior à do atual, separando preço, volume, mix, novas e perdidas vendas e clientes. Calculada por cliente e SKU, com filtros por região e família.</p>
+<span class="go">Abrir dashboard →</span>
+</a>
+<a class="card live" href="abc-xyz.html">
+<svg class="thumb" viewBox="0 0 360 120" aria-hidden="true"><g fill="var(--cy)"><rect x="10" y="4" width="50" height="34" opacity=".9"/><rect x="64" y="4" width="50" height="34" opacity="1"/><rect x="118" y="4" width="50" height="34" opacity=".55"/><rect x="10" y="42" width="50" height="34" opacity=".4"/><rect x="64" y="42" width="50" height="34" opacity=".25"/><rect x="118" y="42" width="50" height="34" opacity=".2"/><rect x="10" y="80" width="50" height="34" opacity=".18"/><rect x="64" y="80" width="50" height="34" opacity=".12"/><rect x="118" y="80" width="50" height="34" opacity=".15"/></g><path d="M196 114 C210 50 240 30 280 18 S340 8 350 8" stroke="var(--navy)" stroke-width="4" fill="none"/><line x1="196" x2="350" y1="114" y2="114" stroke="var(--line)"/></svg>
+<span class="tag">Dashboard interativo</span>
+<h3>Matriz ABC XYZ de SKUs</h3>
+<p>Classificação por valor e por estabilidade da demanda ou margem, com curva ABC, ação sugerida por célula e lista dos SKUs de cada quadrante.</p>
+<span class="go">Abrir dashboard →</span>
+</a>
+</div>
+<h3 class="sub">Estudos de caso</h3>
+<div class="grid">
+
+<article class="card">
+<h3>Evolução de carteira em grande volume</h3>
+<span class="tag">Monitoramento mensal de entradas, saídas e crescimento líquido</span>
+<div class="fig" data-c="area" aria-label="Gráfico de área: base de clientes fictícia crescendo de 4,2 mil para 6,3 mil em 24 meses, com os últimos 4 meses marcados como atualização incremental"><svg></svg></div>
+<dl>
+<dt>Problema</dt><dd>Histórico longo e base pesada: recarregar tudo a cada atualização era lento e caro.</dd>
+<dt>Solução</dt><dd>Modelo 100% em cloud sobre Databricks, com atualização incremental só da janela recente e histórico preservado.</dd>
+</dl>
+<ul class="stack"><li>Databricks</li><li>Atualização incremental</li><li>Gateway</li><li>DAX</li></ul>
+</article>
+
+<article class="card">
+<h3>Concentração da carteira</h3>
+<span class="tag">Curva de Pareto para apoiar gestão de risco comercial</span>
+<div class="fig" data-c="pareto" aria-label="Gráfico de Pareto com 20 clientes fictícios ordenados por receita e a curva acumulada"><svg></svg></div>
+<dl>
+<dt>Problema</dt><dd>Saber quanto da receita depende de poucos clientes, por segmento e região.</dd>
+<dt>Solução</dt><dd>Ranking dinâmico com acumulado e corte de 80%, recalculado conforme o filtro do usuário.</dd>
+</dl>
+<ul class="stack"><li>Power BI</li><li>DAX</li><li>Modelagem</li></ul>
+</article>
+
+<article class="card">
+<h3>Impacto de eventos de relacionamento</h3>
+<span class="tag">Comparação antes e depois, de 3 meses antes a 2 depois</span>
+<div class="fig" data-c="dumb" aria-label="Gráfico de halteres: cinco indicadores fictícios antes e depois do evento, quatro sobem e um cai"><svg></svg></div>
+<dl>
+<dt>Problema</dt><dd>Medir se clientes que participam de eventos evoluem, sem misturar eventos diferentes do mesmo cliente.</dd>
+<dt>Solução</dt><dd>Janela relativa por cliente e evento, médias antes e depois e matriz de quem melhorou, manteve ou piorou.</dd>
+</dl>
+<ul class="stack"><li>Power BI</li><li>DAX</li><li>Figma</li></ul>
+</article>
+
+<article class="card">
+<h3>Rentabilidade por faixa de faturamento</h3>
+<span class="tag">Receita, custo de servir e eficiência por porte de cliente</span>
+<div class="rows" aria-label="Barras horizontais: índice de rentabilidade fictício por faixa de faturamento">
+<div class="r"><span>Até R$ 360 mil</span><span class="bar"><i style="width:38%"></i></span><b>38</b></div>
+<div class="r"><span>Até R$ 4,8 mi</span><span class="bar"><i style="width:61%"></i></span><b>61</b></div>
+<div class="r"><span>Até R$ 30 mi</span><span class="bar"><i style="width:84%"></i></span><b>84</b></div>
+<div class="r"><span>Até R$ 300 mi</span><span class="bar"><i style="width:100%"></i></span><b>100</b></div>
+<div class="r"><span>Acima</span><span class="bar"><i style="width:72%"></i></span><b>72</b></div>
+<span class="fake">Índice de rentabilidade, maior faixa = 100. Dados fictícios.</span>
+</div>
+<dl>
+<dt>Problema</dt><dd>Entender onde a carteira rende mais em relação ao custo de atendimento.</dd>
+<dt>Solução</dt><dd>Faixas configuráveis, quantidade de clientes, participação e rentabilidade lado a lado.</dd>
+</dl>
+<ul class="stack"><li>SQL</li><li>SAS</li><li>Power BI</li></ul>
+</article>
+
+<article class="card">
+<h3>Governança de acesso por hierarquia</h3>
+<span class="tag">Cada público vê só o que lhe cabe, no mesmo relatório</span>
+<div class="tree" aria-label="Hierarquia de acesso fictícia em quatro níveis">
+<div class="lv"><b>Matriz</b><span>visão consolidada de toda a operação</span></div>
+<div class="lv" style="margin-left:4%"><b>Diretoria</b><span>somente suas regionais</span></div>
+<div class="lv" style="margin-left:8%"><b>Regional</b><span>somente suas agências</span></div>
+<div class="lv" style="margin-left:12%"><b>Agência</b><span>somente a própria carteira</span></div>
+<span class="fake">Estrutura ilustrativa.</span>
+</div>
+<dl>
+<dt>Problema</dt><dd>Um relatório para milhares de usuários, com regras de visibilidade diferentes por nível.</dd>
+<dt>Solução</dt><dd>RLS dinâmico com tabela de permissões e grupos no Azure, padronizado para relatórios próprios e de colegas.</dd>
+</dl>
+<ul class="stack"><li>RLS</li><li>Azure AD</li><li>Governança</li></ul>
+</article>
+
+<article class="card">
+<h3>Metas por produto em vários níveis</h3>
+<span class="tag">Realizado contra meta, mesmo onde a meta não desce ao nível mais baixo</span>
+<div class="rows" aria-label="Gráfico de bala: realizado e meta fictícios por produto">
+<div class="r"><span>Crédito</span><span class="bar"><i style="width:82%"></i><u style="left:76%"></u></span><b>108%</b></div>
+<div class="r"><span>Captação</span><span class="bar"><i style="width:64%"></i><u style="left:72%"></u></span><b>89%</b></div>
+<div class="r"><span>Seguros</span><span class="bar"><i style="width:58%"></i><u style="left:60%"></u></span><b>97%</b></div>
+<div class="r"><span>Cartões</span><span class="bar"><i style="width:71%"></i><u style="left:65%"></u></span><b>109%</b></div>
+<div class="r"><span>Câmbio*</span><span class="bar"><i style="width:40%"></i><u style="left:50%"></u></span><b>80%</b></div>
+<span class="fake">Barra = realizado, traço = meta. *Meta herdada do nível acima. Dados fictícios.</span>
+</div>
+<dl>
+<dt>Problema</dt><dd>Linhas sem meta no nível mais baixo ficavam vazias e distorciam o atingimento.</dd>
+<dt>Solução</dt><dd>Medida de exibição que herda a meta do nível superior e deixa a regra explícita para o usuário.</dd>
+</dl>
+<ul class="stack"><li>DAX</li><li>Power BI</li></ul>
+</article>
+
+</div>
+</div>
+</section>
+
+<section class="band alt" id="metodo">
+<div class="wrap">
+<div class="sec-h"><h2>Como trabalho</h2><p>O mesmo roteiro em todos os projetos, do pedido à evolução.</p></div>
+<div class="steps">
+<div><h3>Alinhamento</h3><p>Entender a decisão que o painel precisa apoiar, quem vai usar e com que frequência.</p></div>
+<div><h3>Dados</h3><p>Mapear fontes, construir bases e ETL, estudar volumetria antes de modelar.</p></div>
+<div><h3>Entrega</h3><p>Protótipo no Figma, modelo e medidas no Power BI, publicação e documentação.</p></div>
+<div><h3>Governança</h3><p>Acessos por hierarquia, boas práticas para o time e evolução contínua.</p></div>
+</div>
+<div class="ia"><h3>IA no processo</h3><p>Eu planejo a lógica, as regras de negócio e a estrutura. A IA acelera a escrita de DAX, SQL, protótipos e documentação. Eu valido cada resultado antes de publicar. Na prática: um dashboard com prazo estimado de 15 dias úteis foi desenvolvido em cerca de 16 horas.</p></div>
+</div>
+</section>
+
+<section class="band" id="experiencia">
+<div class="wrap">
+<div class="sec-h"><h2>Experiência</h2><p>A cada passo, meus painéis passaram a apoiar decisões maiores: de equipes de campo a diretores de um grande banco.</p></div>
+<div class="xp">
+<div class="job"><div><h3>Bradesco</h3><p class="when">Business Intelligence III · 2026 até hoje</p><p class="who">Painéis usados por: Diretoria da BU Empresas e Negócios e rede de agências</p></div>
+<ul><li>Soluções em Power BI para a Diretoria da BU Empresas e Negócios, usadas pela rede de agências PJ</li><li>Governança de acessos com RLS e grupos no Azure</li><li>Publicação 100% em cloud com Databricks, grandes volumes e atualização incremental</li><li>Migração de fontes para o Databricks junto à Engenharia de Dados</li><li>IA generativa no desenvolvimento: dashboard estimado em 15 dias úteis entregue em cerca de 16 horas</li></ul></div>
+<div class="job"><div><h3>act digital</h3><p class="when">Consultor Business Intelligence II · 2024 a 2025</p><p class="who">Painéis usados por: áreas de Marketing, Comercial e Auditoria de duas multinacionais</p></div>
+<ul><li>Saint-Gobain: migração de relatórios em Excel para Power BI</li><li>Bosch: integração via API e indicadores para um dashboard de auditoria</li><li>Redução de até 80% no tempo de geração e atualização de relatórios</li></ul></div>
+<div class="job"><div><h3>Cheil Brasil</h3><p class="when">Data Analyst · 2023 a 2024</p><p class="who">Painéis usados por: times de varejo e campo da Samsung</p></div>
+<ul><li>BI para a Samsung Brasil, áreas CE e MX: vendas, estoque, campanhas e operação de campo</li><li>Power BI, Tableau, SQL e ETL</li></ul></div>
+<div class="job"><div><h3>Soul Trade Marketing</h3><p class="when">Business Intelligence · 2021 a 2023</p><p class="who">Painéis usados por: gestores de equipes de campo</p></div>
+<ul><li>Dashboards para gestão de equipes de campo e clientes como Amazon, Lego, Puma, Vans e Royal Canin</li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="stack">
+<div class="wrap">
+<div class="sec-h"><h2>Ferramentas</h2></div>
+<div class="skills">
+<div><h3>Visualização</h3><ul class="stack"><li>Power BI</li><li>DAX</li><li>Tableau</li><li>Figma</li></ul></div>
+<div><h3>Dados</h3><ul class="stack"><li>SQL</li><li>SAS</li><li>Databricks</li><li>SQL Server</li><li>SAP HANA</li></ul></div>
+<div><h3>Integração</h3><ul class="stack"><li>ETL/ELT</li><li>SSIS</li><li>APIs REST</li><li>Python</li><li>IA generativa</li></ul></div>
+<div><h3>Governança</h3><ul class="stack"><li>RLS</li><li>Grupos no Azure</li><li>Documentação</li></ul></div>
+</div>
+</div>
+</section>
+</main>
+
+<section class="band contact" id="contato">
+<div class="wrap">
+<h2>Vamos conversar</h2>
+<p>Aberto a oportunidades em BI e Dados. O jeito mais rápido de falar comigo é pelo LinkedIn ou por e-mail.</p>
+<div class="cta">
+<a class="btn p" href="https://www.linkedin.com/in/sdoliveiraneto">LinkedIn</a>
+<a class="btn s" href="https://github.com/sdoliveiraneto">GitHub</a>
+</div>
+<p>E-mail: <a class="mail" href="mailto:sdoliveiraneto318@gmail.com">sdoliveiraneto318@gmail.com</a></p>
+<footer>São Paulo, SP · Projetos com dados fictícios.</footer>
+</div>
+</section>
+
+<script>
+{
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const stations=['Fontes','ETL','Databricks','Modelo','Power BI','RLS','Usuários'];
+const subs=['Excel, SAS, SQL','limpeza e regras','cloud em produção','DAX e relações','painéis','acesso por nível','Diretoria e rede'];
+const pipe=document.querySelector('#pipe svg');
+function drawPipe(){
+  const W=pipe.clientWidth,H=pipe.clientHeight,v=W<520,n=stations.length;
+  const pts=stations.map((s,i)=>v?[34,24+i*(H-48)/(n-1)]:[75+i*(W-150)/(n-1),40]);
+  const d=pts.map((p,i)=>(i?'L':'M')+p[0]+' '+p[1]).join(' ');
+  let s='<path d="'+d+'" stroke="#2BB3A3" stroke-width="8" fill="none" stroke-linecap="round"/>';
+  s+='<path d="'+d+'" stroke="#8FDCCF" stroke-width="2" fill="none" stroke-dasharray="2 10"/>';
+  pts.forEach((p,i)=>{
+    s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(i===4?15:11)+'" fill="'+(i===4?'#8FDCCF':'#0E3B3B')+'" stroke="#8FDCCF" stroke-width="3"/>';
+    if(v){s+='<text x="62" y="'+(p[1]-2)+'" fill="#fff" font-family="Montserrat,sans-serif" font-weight="700" font-size="15">'+stations[i]+'</text><text x="62" y="'+(p[1]+16)+'" fill="#bcdcd6" font-size="13" font-family="Inter,sans-serif">'+subs[i]+'</text>';}
+    else{s+='<text x="'+p[0]+'" y="'+(p[1]+40)+'" text-anchor="middle" fill="#fff" font-family="Montserrat,sans-serif" font-weight="700" font-size="15">'+stations[i]+'</text><text x="'+p[0]+'" y="'+(p[1]+60)+'" text-anchor="middle" fill="#bcdcd6" font-size="13" font-family="Inter,sans-serif">'+(W<760&&i%2?'':subs[i])+'</text>';}
+  });
+  if(!reduce)s+='<circle r="6" fill="#fff"><animateMotion dur="7s" repeatCount="indefinite" path="'+d+'"/></circle>';
+  pipe.innerHTML=s;
+}
+const roP=new ResizeObserver(drawPipe);roP.observe(pipe);
+
+const base=[4.2,4.3,4.35,4.5,4.48,4.6,4.72,4.8,4.79,4.95,5.1,5.2,5.18,5.3,5.42,5.5,5.61,5.7,5.68,5.85,5.97,6.05,6.2,6.31];
+const rev=[22,15,11,8,6.5,5,4.2,3.6,3,2.6,2.2,1.9,1.6,1.4,1.2,1,0.9,0.8,0.7,0.6];
+const dumb=[['Captação',100,118],['Receita de serviços',100,109],['Rentabilidade',100,112],['Engajamento',100,121],['Aplicação',100,96]];
+const fmt=x=>x.toLocaleString('pt-BR',{maximumFractionDigits:1});
+const charts={
+  area(W,H){
+    const m={l:16,r:64,t:28,b:26},x=i=>m.l+i*(W-m.l-m.r)/(base.length-1),y=v=>m.t+(6.6-v)/(6.6-3.8)*(H-m.t-m.b);
+    const line=base.map((v,i)=>(i?'L':'M')+x(i)+' '+y(v)).join(' ');
+    const x0=x(base.length-4);
+    let s='<rect x="'+x0+'" y="'+m.t+'" width="'+(x(base.length-1)-x0)+'" height="'+(H-m.t-m.b)+'" fill="'+css('--mint')+'" opacity=".35"/>';
+    s+='<text x="'+(x0-6)+'" y="'+(m.t-10)+'" text-anchor="end">atualização incremental →</text>';
+    s+='<path d="'+line+' L'+x(base.length-1)+' '+(H-m.b)+' L'+m.l+' '+(H-m.b)+'Z" fill="'+css('--cy')+'" opacity=".22"/>';
+    s+='<path d="'+line+'" stroke="'+css('--cy')+'" stroke-width="3" fill="none"/>';
+    s+='<text class="k" x="'+(x(base.length-1)+8)+'" y="'+(y(base[base.length-1])+5)+'">'+fmt(base[base.length-1])+' mil</text>';
+    s+='<text x="'+m.l+'" y="'+(H-6)+'">mês 1</text><text x="'+x(base.length-1)+'" y="'+(H-6)+'" text-anchor="end">mês 24</text>';
+    return s+'<text x="'+(W-8)+'" y="'+(H-6)+'" text-anchor="end">fictício</text>';
+  },
+  pareto(W,H){
+    const m={l:16,r:44,t:28,b:26},tot=rev.reduce((a,b)=>a+b,0),bw=(W-m.l-m.r)/rev.length,y=p=>m.t+(1-p)*(H-m.t-m.b);
+    let acc=0,s='',pts=[];
+    rev.forEach((v,i)=>{acc+=v;const h=v/rev[0]*(H-m.t-m.b)*.9;s+='<rect x="'+(m.l+i*bw+2)+'" y="'+(H-m.b-h)+'" width="'+(bw-4)+'" height="'+h+'" fill="'+css('--cy')+'" opacity="'+(i<4?1:.4)+'"/>';pts.push([m.l+i*bw+bw/2,y(acc/tot)]);});
+    s+='<line x1="'+m.l+'" x2="'+(W-m.r)+'" y1="'+y(.8)+'" y2="'+y(.8)+'" stroke="'+css('--muted')+'" stroke-dasharray="4 4"/><text x="'+(W-m.r+4)+'" y="'+(y(.8)+4)+'">80%</text>';
+    s+='<path d="'+pts.map((p,i)=>(i?'L':'M')+p[0]+' '+p[1]).join(' ')+'" stroke="'+css('--navy')+'" stroke-width="2.5" fill="none"/>';
+    const top4=Math.round(rev.slice(0,4).reduce((a,b)=>a+b,0)/tot*100);
+    s+='<text class="k" x="'+(m.l+4*bw+8)+'" y="'+(m.t+14)+'">20% dos clientes = '+top4+'% da receita</text>';
+    return s+'<text x="'+m.l+'" y="'+(H-6)+'">clientes ordenados por receita · fictício</text>';
+  },
+  dumb(W,H){
+    const lab=Math.min(150,W*.38),m={l:lab,r:48,t:16,b:24},x=v=>m.l+(v-90)/(125-90)*(W-m.l-m.r),rh=(H-m.t-m.b)/dumb.length;
+    let s='<line x1="'+x(100)+'" x2="'+x(100)+'" y1="'+m.t+'" y2="'+(H-m.b)+'" stroke="'+css('--line')+'"/>';
+    dumb.forEach((r,i)=>{const yy=m.t+rh*i+rh/2,up=r[2]>=r[1],c=up?css('--cy'):'#c2562f';
+      s+='<text x="'+(lab-10)+'" y="'+(yy+4)+'" text-anchor="end">'+r[0]+'</text>';
+      s+='<line x1="'+x(r[1])+'" x2="'+x(r[2])+'" y1="'+yy+'" y2="'+yy+'" stroke="'+c+'" stroke-width="5"/>';
+      s+='<circle cx="'+x(r[1])+'" cy="'+yy+'" r="5" fill="'+css('--muted')+'"/><circle cx="'+x(r[2])+'" cy="'+yy+'" r="6" fill="'+c+'"/>';
+      s+='<text class="k" x="'+(x(Math.max(r[1],r[2]))+10)+'" y="'+(yy+4)+'">'+(up?'+':'')+(r[2]-r[1])+'%</text>';});
+    return s+'<text x="'+lab+'" y="'+(H-6)+'">antes = 100 · depois · fictício</text>';
+  }
+};
+document.querySelectorAll('.fig[data-c]').forEach(f=>{const s=f.querySelector('svg'),fn=charts[f.dataset.c];const ro=new ResizeObserver(()=>{s.innerHTML=fn(s.clientWidth,s.clientHeight)});ro.observe(s);});
+}
+</script>
+
+</body>
+</html>
