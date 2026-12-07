@@ -97,9 +97,10 @@ nav ul{align-items:center}
 .steps div{border-top:3px solid var(--cy);padding-top:14px}
 .steps h3{font-size:18px;color:var(--navy);margin-bottom:8px}
 .steps p{margin:0;color:var(--muted);font-size:15px}
-.ia{margin-top:28px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:20px 24px;display:grid;gap:6px;max-width:900px}
+.ia{margin-top:36px;border-top:3px solid var(--cy);padding-top:14px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 24px}
 .ia h3{font-size:18px;color:var(--navy)}
-.ia p{margin:0}
+.ia p{margin:0;grid-column:2 / -1;color:var(--muted);font-size:15px}
+@media(max-width:900px){.ia{grid-template-columns:1fr}.ia p{grid-column:auto}}
 .alt{background:var(--soft)}
 .xp{display:grid;gap:0;border-left:2px solid var(--line);margin-left:6px}
 .job{position:relative;padding:0 0 28px 28px;display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:8px 32px}
